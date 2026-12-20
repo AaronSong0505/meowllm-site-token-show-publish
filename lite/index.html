@@ -3,10 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#180e0c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f8u8PQFbveVHEqy2395iqLy8cmeoZNY1Ntm8UPiVfI0=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+7tRdbTPwuIRv/7/GtBE9IYZEjgl3vfOecfSdTPgcKw=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data: https://meow-tree-gifts.liuzijun1996.chatgpt.site; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex"><title>扣总的圣诞书房 · 轻量版</title>
 <meta name="description" content="转动星光，摘下相片，点燃壁炉。雪落窗前，沙发上的扣总也在等你摸摸头。">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://meowllm.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -377,6 +378,93 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
 @media(max-width:441px){#album .albumTools{gap:0 7px}#album .albumTools .quiet{padding-left:2px;padding-right:2px}}
 @media(max-width:382px){#album .albumTools:has(#restoreOne:not([hidden])){display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:0}#album .albumTools .quiet{min-height:31px}}
 @media(max-height:650px){#album .cap{display:none}#album .privacy{padding-top:7px;margin-top:3px}#album .albumTools{margin-top:5px}#slotBar{margin-top:10px}}
+
+/* The album stays in a single native dialog. Regenerating never changes an earlier gift. */
+#album .treeSend{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;width:min(100%,280px);font-size:14px;font-weight:600;margin:13px auto 4px;padding:8px 15px;border-radius:22px;border:1px solid #f6d29f80;background:linear-gradient(115deg,#682121,#923331 50%,#66201f);color:#ffe7b7;box-shadow:inset 0 1px 2px #ffdfba22,0 3px 16px #1a070938}
+#album .treeSend svg{width:19px;height:19px}
+#album .treeSend:hover{filter:brightness(1.16)}
+#album .treeSend:disabled{opacity:.52}
+#album .treeSend:active{transform:translateY(1px)}
+#giftPanel{margin:14px auto 0;max-width:352px;line-height:1.65;color:var(--cream)}
+#giftPanel .giftCopy,#giftWhen,#giftStatus,#giftSummary{margin:13px auto;font-size:14px;line-height:1.7;letter-spacing:.012em;color:#ead2b7;text-wrap:pretty}
+#giftPanel #giftStatus{font-size:14px;color:#ffdfa6;margin:12px auto 6px}
+#giftPanel .limited,#giftPanel #giftStatus.problem{color:#ffc4a7}
+#giftSummary{font-size:15px;margin:11px auto;color:#fff0ce}
+#giftPreview{display:flex;justify-content:center;align-items:center;min-height:92px;padding:10px 4px;margin:12px 0 4px}
+#giftPreview img{border-radius:3px;object-fit:cover;width:66px;height:78px;border:4px solid #ffebca;border-bottom-width:10px;box-shadow:0 3px 12px #1b050592;transform:rotate(var(--turn));position:relative}
+#giftPreview img+img{margin-left:-8px}
+#giftChoices{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:26px;border:1px solid #f6d69944;background:#23100ba1;gap:1px;margin:14px auto 12px}
+#giftChoices button{min-height:37px;border-radius:20px;font-size:14px;color:#e9c8a5;text-align:center;display:flex;align-items:center;justify-content:center}
+#giftChoices button[aria-pressed=true]{background:#ffe2ad;color:#522615;box-shadow:0 2px 5px #1507045e;font-weight:600}
+#giftPanel button.primary{min-height:45px;font-size:15px}
+#giftPanel #makeGift{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:18px auto 0}
+#giftPanel #makeGift svg{height:19px;width:19px}
+#giftPanel #giftUrl{appearance:none;font:14px/1.5 Consolas,monospace;user-select:all;-webkit-user-select:all;white-space:pre-wrap;word-break:break-all;display:block;resize:none;width:100%;padding:11px 12px;height:93px;margin:12px auto 16px;background:#160c099e;color:#ffe1af;border:1px solid #d1a47767;border-radius:12px;outline-offset:2px}
+#giftPanel #giftUrl:focus-visible,#giftPanel :focus-visible{outline:2px solid #ffd78c}
+#giftPanel .callrow,#guestTools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+#guestTools{gap:10px}
+#giftPanel #giftOpen,#giftPanel #giftRemove,#giftPanel .giftNav button,#giftPanel #otherGifts{font-size:14px;color:#f4d3a9;letter-spacing:0;text-underline-offset:4px;min-height:40px;display:flex;justify-content:center;align-items:center;padding:4px 10px}
+#giftPanel #giftRemove{color:#ffbca4}
+#giftPanel .giftNav{margin:10px auto 0;padding-top:6px;border-top:1px solid #e8b77e40}
+#giftPanel .seal{margin:0 auto;width:58px;height:58px;display:grid;place-items:center;color:#ffdeb1;background:radial-gradient(ellipse at top left,#b24c43,#611e1e);border-radius:50%;border:1px solid #c98758;box-shadow:inset 0 0 0 4px #6a201da6,inset 0 0 0 5px #f4b68561}
+#giftPanel .seal svg{width:27px;height:27px}
+#giftPanel h3{color:#f8d399;font-size:15px;font-weight:500;letter-spacing:.04em;margin:14px auto 8px}
+#giftList{max-height:min(28vh,246px);overflow:auto}
+#giftList button{display:flex;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid #ecc38a29;width:100%;min-height:45px;padding:9px 6px;font-size:14px;color:#f6d4a2;text-align:left;font-variant-numeric:tabular-nums}
+#giftList span{font-size:13px;color:#ffe8c5}
+#giftHistory .giftCopy{font-size:13px}
+#giftPanel .callrow{margin-top:10px}
+#giftPanel #extraGift{margin-top:5px}
+#guestTools .pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;color:#ffe1b6}
+#guestTools .primary{color:#432214}
+#album.guest .privacy{font-size:13px}
+#album.guest #grid button img{border-radius:10px}
+#album.guest #grid button b{background:#2f150dba;color:#ffedd0}
+#album.guest #grid button[aria-pressed=true] img{box-shadow:none}
+#album.guest #grid button{color:#f4d9ba}
+#album #albumActions #directSave{white-space:normal}
+#splash.giftProblem{background-color:#160c09;align-content:center;text-align:center;text-shadow:0 1px 6px #130606;padding:22px 18px;background-blend-mode:multiply}
+#splash.giftProblem h1{font-size:clamp(22px,5vw,31px);letter-spacing:.055em}
+#splash.giftProblem .pill{margin-top:12px}
+#splash.giftProblem a{display:block;margin-top:12px}
+#splash.giftProblem p{font-size:15px;color:#fff0d9}
+@media(max-width:420px){
+ #giftPanel{margin:10px auto 0}#giftPanel .giftCopy{margin:10px auto}
+ #giftPanel #giftUrl{font-size:13px;line-height:1.54;height:106px}
+ #album .treeSend{margin:11px auto 5px}
+}
+@media(max-height:670px){
+ #album .treeSend{margin:9px auto 5px;min-height:39px;padding:7px 12px}
+ #giftPreview{min-height:54px;padding:4px}
+ #giftPreview img{width:49px;height:60px;border-width:3px;border-bottom-width:7px}
+ #giftPanel .seal{width:46px;height:46px}
+ #giftPanel .giftCopy{font-size:13px}
+ #giftPanel #makeGift{margin-top:10px}
+}
+@media (max-height:495px){
+ #giftPreview,#giftPanel .seal{display:none}
+ #giftPanel #giftChoices{margin:6px auto}
+ #giftPanel #giftUrl{height:73px}
+ #giftPanel .giftCopy,#giftPanel #giftSummary{font-size:13px;line-height:1.45;margin:6px auto}
+}
+
+#miniChoice{margin:5px 0 0}
+#miniChoice summary,#giftPanel #miniInstead{cursor:pointer;color:#f7d6ac;font:inherit;font-size:14px;padding:9px 5px;line-height:1.55;text-align:center;min-height:40px}
+#miniChoice[open] summary,#giftPanel #miniInstead{text-decoration:underline;text-underline-offset:4px}
+#miniChoice[open]{margin-top:9px;border-radius:14px;padding:0 12px 12px;background:#150a0945}
+#giftPanel #miniChoice .giftCopy{margin:0 auto 10px;font-size:13px;line-height:1.55;text-align:left}
+#giftPanel #miniChoice #makeMini{min-height:42px;font-size:14px}
+#giftPanel #miniInstead{display:block;margin:5px auto 0;font-size:13px}
+#giftPanel #miniNotice{color:#ffdbb6;font-size:13px;line-height:1.62;margin:9px auto}
+#giftPanel #giftUrl{font-size:16px;line-height:1.4;height:116px;overflow:auto}
+#giftPanel #giftAlt button{margin:8px auto 2px}
+@media(max-width:420px){#giftPanel #giftUrl{height:110px;font-size:14px;line-height:1.5}}
+@media(max-width:350px),(max-height:495px){#giftPanel #giftUrl{font-size:13px;line-height:1.4;height:98px}#giftPanel #miniChoice summary{font-size:13px}}
+
+#giftPreview.many img{width:min(42px,10.4vw);height:min(58px,14vw);border-width:2px;border-bottom-width:6px}
+#giftPreview.many img+img{margin-left:-6px}
+#giftPreview.many{min-height:64px}
+@media(max-height:670px){#giftPreview.many{min-height:48px}}
 </style>
 </head><body>
 <svg class="symbols" aria-hidden="true"><symbol viewBox="0 0 24 24" id="i-heart"><path fill="currentColor" stroke-width="1" d="M12 20.6C10.5 19.4 2.4 14 2.4 8.7c0-5.5 6.7-7.1 9.6-2.4 2.8-4.7 9.6-3.1 9.6 2.4 0 5.2-8.1 10.7-9.6 11.9Z"/><path d="M5.3 9.5c-.15-1.28.48-2.4 1.63-2.86" fill="none" stroke="#fff6cc" stroke-width="1.6"/></symbol>
@@ -460,7 +548,8 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
 </section>
 <dialog id="album" aria-labelledby="albumTitle">
  <button class="x round" aria-label="关闭相册" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
- <div class="cap"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg></div><h2 id="albumTitle">树上的回忆</h2>
+ <div class="cap" id="albumMark"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg></div><h2 id="albumTitle">树上的回忆</h2>
+ <div id="albumHome">
  <div id="slotBar"><span id="selectedSlot"></span><span>我的照片 <b id="countPhotos"></b></span></div>
  <div id="grid" role="group" aria-label="选择一个相坠"></div>
  <p id="albumTip" aria-live="polite"></p>
@@ -469,6 +558,7 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
     <button class="primary pill" id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg><span id="chooseLabel">换入自己的照片</span></button>
     <button class="line pill" id="seePhoto"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg>看大图</button>
   </div>
+  <button class="treeSend" id="openGift" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg><span id="openGiftLabel">生成专属链接</span></button>
   <div class="callrow albumTools">
     <button class="quiet" id="restoreOne" hidden>还原这格</button>
     <button class="quiet" id="reset" hidden>全部还原</button>
@@ -481,7 +571,56 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
   <p id="clearPrompt"></p>
   <div class="callrow"><button class="line pill" id="keepAlbum">取消</button><button class="primary pill" id="clearAlbum">确认还原</button></div>
  </div>
+ <div id="guestTools" class="callrow" hidden>
+   <button class="primary pill" id="guestCopy">复制专属链接</button>
+   <a class="line pill" id="myRoom" rel="noreferrer" href="/?room=gift1">我的书房</a>
+ </div>
  <p class="privacy" id="savedNote" role="status"></p>
+ </div>
+ <section id="giftPanel" hidden>
+  <div id="giftNew">
+   <div id="giftPreview" aria-hidden="true"></div>
+   <p id="giftSummary"></p>
+   <div id="giftChoices" role="group" aria-label="链接有效期">
+    <button type="button" data-days="1" aria-pressed="false">24 小时</button>
+    <button type="button" data-days="7" aria-pressed="false">7 天</button>
+    <button type="button" data-days="30" aria-pressed="true">30 天</button>
+   </div>
+   <p class="giftCopy">生成时会把加密照片上传到分享服务。拿到完整链接的人都能查看和转发。送出后再换图，旧链接里的照片不变。</p>
+   <p class="limited giftCopy" id="noHistory" hidden>本机无法长期保存撤回凭证。关闭网页后，可能只能等链接自行到期。</p>
+   <button class="primary pill" id="makeGift"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg>生成链接</button>
+   <details id="miniChoice">
+    <summary>网络不通？试试小图链接</summary>
+    <p class="giftCopy" id="miniInfo">缩略图直接放进长链接，无需上传。到期后页面停止展示，小图仍可从网址提取，无法撤回。请勿放私密照片。</p>
+    <button class="line pill" id="makeMini" aria-describedby="miniInfo">生成小图链接</button>
+   </details>
+  </div>
+  <div id="giftResult" hidden>
+   <div class="seal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg></div>
+   <p id="giftWhen"></p>
+   <p class="giftCopy" id="miniNotice" hidden>小图藏在链接里，无法撤回。聊天软件可能截断长网址，请复制完整链接。</p>
+   <textarea id="giftUrl" aria-label="专属链接" readonly spellcheck="false" rows="3"></textarea>
+   <div class="callrow" id="giftButtons">
+    <button class="primary pill" id="giftCopy">复制专属链接</button>
+    <button class="line pill" id="giftSystem" hidden>分享</button>
+   </div>
+   <div class="callrow" id="extraGift">
+    <a id="giftOpen" rel="noreferrer noopener" target="_blank">预览这棵树</a>
+    <button class="quiet" id="giftRemove">撤回链接</button>
+   </div>
+   <div id="giftConfirm" hidden>
+    <p class="giftCopy">撤回后，别人将无法重新打开。已经保存的副本不受影响。</p>
+    <div class="callrow"><button class="line pill" id="giftKeep">取消</button><button class="primary pill" id="giftDelete">确认撤回</button></div>
+   </div>
+  </div>
+  <p id="giftStatus" role="status" aria-live="polite" hidden></p>
+  <div id="giftAlt" hidden><button class="line pill" id="saveInstead">保存离线副本</button></div>
+  <button class="quiet" id="miniInstead" hidden>朋友打不开？另做一份小图链接</button>
+  <div id="giftHistory" hidden><h3>本机生成的链接</h3><div id="giftList"></div>
+   <p class="giftCopy">请在此浏览器管理或撤回。清除网站数据会移除管理记录。</p>
+  </div>
+  <div class="callrow giftNav"><button class="quiet" id="giftBack">返回相册</button><button class="quiet" id="otherGifts" hidden>管理链接</button></div>
+ </section>
  <input id="backupFile" type="file" accept=".html,.htm,text/html" hidden>
  <input id="picker" type="file" multiple accept="image/*" hidden>
 </dialog>
@@ -503,11 +642,11 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-spinning"/></svg><div><b>转一转圣诞树</b>左右拖动可以转树，松开后会缓缓转动。点「暂停」固定角度。竖屏可拖动下方小窗平移房间。</div></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg><div><b>拆一份礼物</b>试着点沙发脚边和树下的礼盒，每一份都藏着一张不同的照片。</div></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fire"/></svg><div><b>点燃壁炉</b>点一下炉膛里的木柴，再点一次熄灭。可单独调节柴火声和音乐。</div></li>
- <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg><div><b>摘下相坠</b>每张照片都跟树一起转。点「相册」选格换照片，自动保存在当前浏览器。点「散开星光」可以一次看全八张。</div></li>
+ <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg><div><b>摘下相坠</b>每张照片都跟树一起转。点「相册」换照片，生成专属链接送给朋友。点「散开星光」一次看全八张。</div></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-magic"/></svg><div><b>藏在树上的小彩蛋</b>点亮树顶的星星。想安静坐一会儿，点眼睛隐藏按钮，轻点空白处恢复。</div></li>
  </ul>
  <p class="keys">T 摸摸头　R 旋转　空格 散开　P 相册　L 壁炉<br>M 音乐　D 演示　F 全屏　H 隐藏　V 帧率　Esc 返回</p>
- <div class="share-line"><button class="primary pill" data-close>开始体验</button><button class="pill line" id="copyLink">复制书房网址</button></div><p id="linkTip" role="status">和朋友分享同一棵圣诞树</p><span id="roomLink">https://meowllm.com/</span>
+ <div class="share-line"><button class="primary pill" data-close>开始体验</button><button class="pill line" id="copyLink">复制普通网址</button></div><p id="linkTip" role="status">普通网址不会带上你的照片。要分享换好的照片，请到「相册」生成专属链接。</p><span id="roomLink">https://meowllm.com/</span>
 </dialog>
 <div id="soundRack" aria-hidden="true"></div><div id="splash"><div aria-hidden="true">✦</div><h1>扣总的圣诞书房</h1>
 <p id="loadingStatus" role="status">正在点亮圣诞树 · 轻量版</p>
@@ -934,7 +1073,7 @@ window.SnowWeb=(()=>{
    $('copyLink').onclick=async()=>{
      try{
        await navigator.clipboard.writeText('https://meowllm.com/');
-       $('linkTip').textContent='已复制书房网址，朋友会看到扣总的原版相册。'
+       $('linkTip').textContent='已复制普通网址，不含你换入的照片。'
      }catch(_){
        const r=document.createRange();r.selectNodeContents($('roomLink'));
        const s=getSelection();s.removeAllRanges();s.addRange(r);
@@ -948,6 +1087,601 @@ window.SnowWeb=(()=>{
    setTimeout(()=>{$('splash').hidden=true},650)
  }
  return {scene,image,high,detector,copyURL,offline,saved:travel?.saved,guide,controls,ready,fail:()=>{clearTimeout(slow);recover(true)}}
+})();
+
+// Explicit, local-only sharing when a friend cannot reach the short-link service.
+// A small contact sheet travels in the fragment. This is a copy, not revocable storage.
+window.TreeCard=(()=>{
+ 'use strict';
+ const LIMIT=2820;
+ const fail=name=>{throw Object.assign(new Error(name),{giftCode:name})};
+ const check=signal=>{if(signal?.aborted)fail('cancel')};
+ const encode=b=>btoa(String.fromCharCode(...b)).replace(/\//g,'_').replace(/\+/g,'-').replace(/=+$/,'')+'z';
+ const valid=g=>g?.card===true&&g.id==='1'&&typeof g.key==='string'&&/^[a-zA-Z0-9_-]{85,3760}z$/.test(g.key);
+ const decode=s=>{const v=s.slice(0,-1).replace(/_/g,'/').replace(/-/g,'+');return Uint8Array.from(atob(v+'='.repeat((4-v.length%4)%4)),ch=>ch.charCodeAt(0))};
+ // Adler-32 catches truncated or garbled chat text. It does not authenticate a sender.
+ function checksum(a){
+   let x=1,y=0;for(const byte of a){x=(x+byte)%65521;y=(x+y)%65521}
+   return (y*65536+x)>>>0
+ }
+ const cols=n=>n===4?2:n>6?4:Math.min(n,3);
+ const blob=(c,m,q)=>new Promise((yes,no)=>c.toBlob(b=>b?yes(b):no(Error('canvas')),m,q));
+ function dimensions(b,jpeg){
+   if(b.length<30)return null;
+   if(!jpeg){
+     if(String.fromCharCode(...b.slice(0,4))!=='RIFF'||String.fromCharCode(...b.slice(8,16))!=='WEBPVP8 '||
+        b[23]!==157||b[24]!==1||b[25]!==42)return null;
+     return [b[26]+256*(b[27]&63),b[28]+256*(b[29]&63)]
+   }
+   if(b[0]!==255||b[1]!==216||b[b.length-1]!==217||b[b.length-2]!==255)return null;
+   for(let i=2;i+9<b.length&&b[i]===255;){
+     i++;while(b[i]===255)i++;
+     const marker=b[i++],len=b[i]*256+b[i+1];
+     if(len<2||i+len>b.length)return null;
+     if([192,193,194].includes(marker))return [b[i+5]*256+b[i+6],b[i+3]*256+b[i+4]];
+     i+=len
+   }
+   return null
+ }
+ async function make(items,days,signal,progress){
+   const n=items.length;
+   if(!n||n>8||![1,7,30].includes(days))fail('empty');
+   const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:false});
+   if(!g)fail('encode');
+   const columns=cols(n),rows=Math.ceil(n/columns);
+   const header=new Uint8Array(10+3*n),info=new DataView(header.buffer);
+   const expires=Math.floor(Date.now()/1000)+days*86400;
+   header.set([75,67,1,0]);info.setUint32(4,expires);header[8]=n;
+   const maximum=LIMIT-header.length-4;
+   let jpeg=false,edge=Math.min(224,Math.ceil(228/Math.sqrt(n)/4)*4),q=.64;
+   try{
+     progress('正在本机压缩小图…');
+     for(let iteration=0;iteration<9;iteration++){
+       check(signal);
+       c.width=edge*columns;c.height=edge*rows;
+       g.fillStyle='#281817';g.fillRect(0,0,c.width,c.height);
+       g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';header[9]=edge;
+       items.forEach(({id,image},i)=>{
+         const scale=edge/Math.max(image.naturalWidth,image.naturalHeight);
+         const w=Math.max(1,Math.round(image.naturalWidth*scale)),h=Math.max(1,Math.round(image.naturalHeight*scale));
+         g.drawImage(image,i%columns*edge,Math.floor(i/columns)*edge,w,h);
+         header.set([id,w,h],10+3*i)
+       });
+       let out=await blob(c,jpeg?'image/jpeg':'image/webp',q);
+       let bytes=new Uint8Array(await out.arrayBuffer());
+       if(!jpeg&&(out.type!=='image/webp'||!dimensions(bytes,false))){
+         jpeg=true;out=await blob(c,'image/jpeg',q);bytes=new Uint8Array(await out.arrayBuffer())
+       }
+       check(signal);
+       const size=dimensions(bytes,jpeg);
+       if(!size||size[0]!==c.width||size[1]!==c.height)fail('encode');
+       if(bytes.length<=maximum){
+         header[3]=Number(jpeg);
+         const payload=new Uint8Array(header.length+bytes.length+4);payload.set(header);payload.set(bytes,header.length);
+         new DataView(payload.buffer).setUint32(payload.length-4,checksum(payload.subarray(0,-4)));
+         return {card:true,id:'1',key:encode(payload),expires:expires*1000,days,count:n}
+       }
+       edge=Math.max(24,4*Math.floor(edge*Math.min(.96,Math.max(.70,Math.sqrt(maximum/bytes.length)))/4));
+       q=Math.max(.18,q-.073)
+     }
+     fail('miniSize')
+   }finally{c.width=c.height=1}
+ }
+ async function open(gift){
+   const bad=()=>fail('miniBroken');
+   if(!valid(gift))bad();
+   let bytes;
+   try{bytes=decode(gift.key)}catch(_){bad()}
+   if(!bytes||bytes.length<50||bytes.length>LIMIT||encode(bytes)!==gift.key)bad();
+   const view=new DataView(bytes.buffer);
+   if(checksum(bytes.subarray(0,-4))!==view.getUint32(bytes.length-4)||bytes[0]!==75||bytes[1]!==67||bytes[2]!==1||bytes[3]>1)bad();
+   const expires=view.getUint32(4)*1000,n=bytes[8],edge=bytes[9],jpeg=!!bytes[3];
+   if(n<1||n>8||edge<24||edge>224||expires>Date.now()+31*86400000)bad();
+   if(expires<=Date.now())fail('miniGone');
+   const columns=cols(n),rows=Math.ceil(n/columns),cells=[],seen=new Set();
+   for(let i=0;i<n;i++){
+     const off=10+i*3,id=bytes[off],w=bytes[off+1],h=bytes[off+2];
+     if(id>7||seen.has(id)||!w||!h||Math.max(w,h)!==edge)bad();
+     seen.add(id);cells.push([id,w,h])
+   }
+   const image=bytes.subarray(10+n*3,-4),size=dimensions(image,jpeg);
+   if(!size||size[0]!==columns*edge||size[1]!==rows*edge)bad();
+   const src=URL.createObjectURL(new Blob([image],{type:jpeg?'image/jpeg':'image/webp'}));
+   const c=document.createElement('canvas'),ctx=c.getContext('2d',{alpha:false});
+   try{
+     const sheet=new Image();
+     await new Promise((yes,no)=>{sheet.onload=yes;sheet.onerror=no;sheet.src=src});
+     if(sheet.naturalWidth!==size[0]||sheet.naturalHeight!==size[1])bad();
+     const entries=[];
+     for(let i=0;i<n;i++){
+       const [id,w,h]=cells[i];c.width=w;c.height=h;
+       ctx.drawImage(sheet,i%columns*edge,Math.floor(i/columns)*edge,w,h,0,0,w,h);
+       const photo=await blob(c,'image/jpeg',.97);
+       entries.push({id,data:new Uint8Array(await photo.arrayBuffer())})
+     }
+     return {entries,expires}
+   }catch(_){bad()}finally{URL.revokeObjectURL(src);c.width=c.height=1}
+ }
+ return {make,open,valid}
+})();
+
+// Photo-only transport. No other browser data, filenames or EXIF enter the packet.
+window.TreeTransfer=(()=>{
+ 'use strict';
+ const api='https://meow-tree-gifts.liuzijun1996.chatgpt.site',home='https://meowllm.com/',tag=new Uint8Array([75,90,71,49]),cap=1900000;
+ const text=new TextEncoder(), idOK=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{22}$/.test(s);
+ const validKey=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s);
+ const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+ const digest=async b=>hex(await crypto.subtle.digest('SHA-256',b));
+ const random=n=>crypto.getRandomValues(new Uint8Array(n));
+ const b64=b=>btoa(String.fromCharCode(...b)).replace(/\//g,'_').replace(/\+/g,'-').replace(/=+$/,'');
+ const raw64=s=>Uint8Array.from(atob(s.replace(/_/g,'/').replace(/-/g,'+')+'='),c=>c.charCodeAt(0));
+ const join=(...arr)=>{const b=new Uint8Array(arr.reduce((sum,v)=>sum+v.byteLength,0));let off=0;for(const p of arr){b.set(p,off);off+=p.byteLength}return b};
+ const keyFor=(raw,op)=>crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,[op]);
+ const cipher=iv=>({name:'AES-GCM',iv,additionalData:tag,tagLength:128});
+ const url=(g,light=false)=>home+(light?'lite/':'')+(g.card?'?card=':'?tree=')+g.id+'#'+g.key;
+ const validGift=g=>g&&idOK(g.id)&&validKey(g.key);
+ function readAddress(){
+    if(SnowWeb.offline)return null;
+    const q=new URLSearchParams(location.search);
+    if(q.has('card')&&!q.has('tree'))return {card:true,id:q.get('card'),key:location.hash.slice(1)};
+    if(!q.has('tree'))return null;
+    return {id:q.get('tree'),key:location.hash.slice(1)}
+ }
+ const problem=code=>{throw Object.assign(Error(code),{giftCode:code})};
+ const guard=signal=>{if(signal?.aborted)problem('cancel')};
+ function supported(){return !!(self.isSecureContext&&self.crypto?.subtle&&self.fetch&&self.AbortController)}
+ function rgb(file){
+   if(file.length<36||file[0]!==255||file[1]!==216||file[file.length-2]!==255||file[file.length-1]!==217)return false;
+   let i=2;
+   while(i+9<file.length&&file[i]===255){
+     i++;while(file[i]===255)i++;
+     const code=file[i++],len=file[i]*256+file[i+1];
+     if(len<2||i+len>file.length)return false;
+     if(code===192||code===193||code===194){
+       const h=file[i+3]*256+file[i+4],w=file[i+5]*256+file[i+6];
+       return w>=1&&h>=1&&w<=1520&&h<=1520
+     }
+     if(code===218)return false;
+     i+=len
+   }
+   return false
+ }
+ async function compress(image,limit,signal){
+   const c=document.createElement('canvas');
+   const g=c.getContext('2d',{alpha:false});
+   if(!g)problem('encode');
+   try{
+     for(const [edge,quality] of [[1360,.89],[1152,.84],[944,.80],[768,.74],[580,.68],[420,.62]]){
+       guard(signal);
+       const scale=Math.min(1,edge/Math.max(image.naturalWidth,image.naturalHeight));
+       c.width=Math.max(1,Math.round(image.naturalWidth*scale));c.height=Math.max(1,Math.round(image.naturalHeight*scale));
+       g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+       g.fillStyle='#f7e8d8';g.fillRect(0,0,c.width,c.height);g.drawImage(image,0,0,c.width,c.height);
+       const file=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('encode')),'image/jpeg',quality));
+       if(file.size<=limit){const buf=new Uint8Array(await file.arrayBuffer());if(!rgb(buf))problem('encode');return buf}
+     }
+     problem('size')
+   }finally{c.width=c.height=1}
+ }
+ async function pack(entries,signal,progress){
+   const n=entries.length;
+   if(n<1||n>8)problem('empty');
+   const pieces=[new Uint8Array([n])];
+   const limit=Math.floor((cap-33-5*n)/n);
+   for(let j=0;j<n;j++){
+     const {id,image}=entries[j];guard(signal);progress('正在整理照片 '+(j+1)+' / '+n);
+     const rgb=await compress(image,limit,signal);
+     const header=new Uint8Array(5);header[0]=id;new DataView(header.buffer).setUint32(1,rgb.length);
+     pieces.push(header,rgb)
+   }
+   return join(...pieces)
+ }
+ function unpack(plain){
+   const count=plain[0];if(!count||count>8)problem('broken');
+   const view=new DataView(plain.buffer,plain.byteOffset,plain.byteLength),ids=new Set(),list=[];
+   let p=1;
+   for(let i=0;i<count;i++){
+     if(p+5>plain.length)problem('broken');
+     const id=plain[p++],sz=view.getUint32(p);p+=4;
+     if(id>7||ids.has(id)||sz>cap||p+sz>plain.length)problem('broken');
+     const data=plain.subarray(p,p+sz);p+=sz;
+     if(!rgb(data))problem('broken');
+     ids.add(id);list.push({id,data})
+   }
+   if(p!==plain.length)problem('broken');
+   return list
+ }
+ async function request(path,{body,signal,binary=false,download=false,ms=15000}={}){
+   guard(signal);const ctrl=new AbortController(),stop=()=>ctrl.abort();
+   const timer=setTimeout(stop,ms);signal?.addEventListener('abort',stop,{once:true});
+   try{
+     const r=await fetch(api+'/v1/'+path,{
+       signal:ctrl.signal,method:body===undefined?'GET':'POST',mode:'cors',cache:'no-store',
+       redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',
+       headers:body===undefined?{}:{'Content-Type':binary?'application/octet-stream':'text/plain'},body
+     });
+     if(!r.ok){
+       const status=r.status;
+       if(status===410&&download)problem('gone');
+       if(status===404||status===410)problem('unavailable');
+       if(status===403)problem('forbidden');
+       if(status===429)problem('busy');
+       if(status===413)problem('size');
+       if(status===409)problem('pending');
+       if(status===503)problem('unavailable');
+       problem('network')
+     }
+     if(download){
+       const expires=Number(r.headers.get('X-Gift-Until'));
+       if(!r.headers.get('content-type')?.startsWith('application/octet-stream')||!Number.isSafeInteger(expires)||expires<1)problem('network');
+       if(Number(r.headers.get('content-length'))>cap)problem('size');
+       const data=new Uint8Array(await r.arrayBuffer());
+       if(data.length>cap||data.length<72||!tag.every((n,i)=>data[i]===n))problem('broken');
+       return {data,expires}
+     }
+     return await r.json()
+   }catch(e){
+     guard(signal);if(e.giftCode)throw e;
+     problem(ctrl.signal.aborted?'slow':'network')
+   }finally{clearTimeout(timer);signal?.removeEventListener('abort',stop)}
+ }
+ async function revoke(g){
+   if(!idOK(g.id)||!/^[a-f0-9]{64}$/.test(g.owner))problem('owner');
+   const res=await request('revoke/'+g.id,{body:g.owner});
+   if(!res.removed)problem('network')
+ }
+ async function send(entries,days,signal,progress){
+   if(!supported())problem('unsupported');
+   if(![1,7,30].includes(days))problem('format');
+   const plain=await pack(entries,signal,progress);
+   progress('正在本机加密…');guard(signal);
+   const owner=hex(random(32)),secret=random(32),iv=random(12);
+   const wrap=await crypto.subtle.encrypt(cipher(iv),await keyFor(secret,'encrypt'),plain);
+   const packet=join(tag,iv,new Uint8Array(wrap));
+   const spec={proof:await digest(text.encode(owner)),digest:await digest(packet),size:packet.length,days};
+   progress('正在连接分享服务…');
+   const {id}=await request('reserve',{body:JSON.stringify(spec),signal,ms:12500});
+   if(!idOK(id))problem('network');
+   const gift={id,key:b64(secret),owner,count:entries.length,days};
+   try{
+     progress('正在上传加密相册…');
+     const payload=join(text.encode(owner),packet);
+     let receipt;
+     for(let i=0;i<2;i++){
+       guard(signal);
+       try{receipt=await request('store/'+id,{body:payload,binary:true,signal,ms:42000});break}
+       catch(e){if(i||!['slow','pending','network'].includes(e.giftCode))throw e;progress('正在确认上传结果…')}
+     }
+     if(receipt?.id!==id||!Number.isSafeInteger(receipt.expires)||receipt.expires<1)problem('network');
+     gift.expires=receipt.expires;
+     guard(signal);
+     return gift
+   }catch(e){revoke(gift).catch(()=>{});throw e}
+ }
+ async function open(g){
+   if(g?.card)return TreeCard.open(g);
+   if(!validGift(g))problem('incomplete');
+   if(!supported())problem('unsupported');
+   let key;try{key=raw64(g.key);if(b64(key)!==g.key)problem('incomplete')}catch(e){problem('incomplete')}
+   const {data,expires}=await request('open/'+g.id,{download:true,ms:26500});
+   let plain;
+   try{plain=await crypto.subtle.decrypt(cipher(data.subarray(4,16)),await keyFor(key,'decrypt'),data.subarray(16))}
+   catch(_){problem('broken')}
+   return {entries:unpack(new Uint8Array(plain)),expires}
+ }
+ return {send,open,revoke,validGift,url,readAddress,supported}
+})();
+
+// A recipient opens a read-only snapshot. Never merge it into that browser's personal album.
+window.TreeGift=(()=>{
+ 'use strict';
+ const T=TreeTransfer,$=id=>document.getElementById(id),gift=T.readAddress(),visiting=!!gift;
+ const scope='kou.christmas.links.v1.',temporary=new Map();
+ const startPath=(location.pathname.startsWith('/lite/')?'/lite/':'/')+'?room=gift1';
+ const message=err=>({
+   empty:'先在相册里换入至少一张照片。',unsupported:'请用新版 Chrome 或 Safari 打开书房，再试一次。',
+   size:'照片太大，请先减少照片数量或缩小照片。',encode:'暂时无法整理这张图片，请换一张试试。',
+   slow:'连接超时了，请更换网络后重试。',network:'暂时连不上分享服务，请更换网络再试。',
+   forbidden:'当前网络无法访问分享服务。',gone:'这条链接已过期或已撤回。',
+   pending:'这棵树还在准备中，请稍后重试。',busy:'生成得有些频繁了，请过一会儿再试。',
+   unavailable:'分享服务暂时不可用，请稍后重试。',cancel:'已取消生成。',owner:'缺少本机撤回凭证。',
+   incomplete:'链接不完整。请让朋友点「复制专属链接」，再把完整网址发来。',
+   broken:'这份相册没有成功解开，请重新复制完整链接。',
+   miniBroken:'小图链接不完整，可能被聊天软件截断了。请让朋友重发完整链接或离线副本。',
+   miniGone:'这份小图已过展示期限。',miniSize:'链接放不下这些照片，请改用离线副本。'
+ })[err?.giftCode]||'暂时没能处理这份相册，请稍后再试。';
+ const format=(time,short=false)=>{
+   const d=new Date(time),pad=n=>String(n).padStart(2,'0');
+   return (short?'':d.getFullYear()+' 年 ')+(d.getMonth()+1)+' 月 '+d.getDate()+' 日 '+pad(d.getHours())+':'+pad(d.getMinutes())
+ };
+ const okay=g=>T.validGift(g)&&/^[a-f0-9]{64}$/.test(g.owner)&&[1,7,30].includes(g.days)&&
+   Number.isSafeInteger(g.expires)&&g.expires>0&&Number.isInteger(g.count)&&g.count>=1&&g.count<=8;
+ const finish=g=>g.expires-g.days*86400000;
+ const root=$('album');
+ let album,received,request,selected,days=30,entries=[],pending=null,view='',serial=0,withdrawing=false;
+ let noStorage=false;
+ if(visiting){
+   if(T.validGift(gift)||TreeCard.valid(gift)){
+     $('directLite').href=T.url(gift,true);$('refresh').href=T.url(gift,location.pathname.startsWith('/lite/'))
+   }else{$('directLite').removeAttribute('href');$('refresh').removeAttribute('href')}
+   $('loadingStatus').textContent='正在拆开圣诞礼物…';
+   $('moreHelp').textContent='请保留完整的专属链接，用手机自带浏览器打开。';
+   const meta=document.createElement('meta');meta.name='robots';meta.content='noindex, nofollow, noarchive';document.head.appendChild(meta);
+   request=T.open(gift).then(data=>({data}),error=>({error}));
+   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+   window.addEventListener('hashchange',()=>location.reload())
+ }
+ function fail(error){
+   if(!visiting||!error?.giftCode)return false;
+   const s=$('splash');
+   s.classList.add('giftProblem');s.hidden=false;s.removeAttribute('aria-hidden');s.textContent='';
+   const add=(tag,content)=>{const el=document.createElement(tag);el.textContent=content;s.appendChild(el);return el};
+   const gone=['gone','miniGone'].includes(error?.giftCode),invalid=['incomplete','broken','miniBroken'].includes(error?.giftCode);
+   add('div','✧');
+   add('h1',gone?'这条链接已失效':invalid?'请检查专属链接':'暂时没能打开礼物');
+   add('p',error?.giftCode==='gone'?'它已经到期或被送礼人撤回。可以请朋友重新生成一条链接。':message(error));
+   if(!gone&&!invalid){
+     add('p','可以请朋友另发小图链接，或者把相册里的离线副本发给你。');
+     const button=add('button','重新打开');button.className='primary pill';button.onclick=()=>location.reload()
+   }
+   const a=add('a','去我的书房');a.href=startPath;a.rel='noreferrer';return true
+ }
+ async function loadGuest(a,makePhoto,decode){
+   $('loadingStatus').textContent='正在挂上朋友的照片…';
+   const slow=setTimeout(()=>{
+     $('moreHelp').textContent='连接分享服务有些慢。稍后仍打不开，可请朋友发小图链接或离线副本。';
+     $('moreHelp').hidden=$('refresh').hidden=false
+   },5500);
+   const result=await request;request=null;clearTimeout(slow);
+   if(result.error)throw result.error;
+   const {expires,entries:items}=result.data;
+   const next=a.initial.slice();
+   const urls=[];
+   try{
+     for(const {id,data} of items){
+       const src=URL.createObjectURL(new Blob([data],{type:'image/jpeg'}));urls.push(src);
+       const image=await decode(src);
+       if(image.naturalWidth>1520||image.naturalHeight>1520)throw Error('dimensions');
+       next[id]=makePhoto(id,src,image)
+     }
+   }catch(_){urls.forEach(u=>URL.revokeObjectURL(u));throw Object.assign(Error('broken'),{giftCode:'broken'})}
+   received={expires,count:items.length};
+   a.room.photos=next;a.focus=-1;a.invalidate();
+   // Reload once when the link expires. Server time is authoritative even when the phone clock is wrong.
+   let timer;
+   const deadline=()=>{
+     const delta=expires-Date.now();
+     if(delta<=0){clearTimeout(timer);return}
+     timer=setTimeout(()=>{if(expires>Date.now())deadline();else location.reload()},Math.min(delta+1500,2000000000))
+   };
+   deadline()
+ }
+ function angle(phases,base){
+   if(!visiting||!album||!phases)return base;
+   const ids=Book.albumOrder.filter(i=>album.room.photos[i].custom);
+   if(!ids.length)return base;
+   let score=-Infinity,best=base;
+   for(const target of [base,...ids.map(i=>-phases[i]-.18)]){
+     const s=ids.reduce((v,i)=>v+Math.max(0,Math.cos(target+phases[i])),0);
+     if(s>score+.06){score=s;best=target}
+   }
+   return best
+ }
+ function history(){
+   const items=new Map(temporary);const outdated=[];
+   try{
+     for(let j=0;j<localStorage.length;j++){
+       const name=localStorage.key(j);if(!name?.startsWith(scope)||name===scope+'check')continue;
+       try{
+         const g=JSON.parse(localStorage.getItem(name));
+         if(!okay(g)||name!==scope+g.id)continue;
+         if(g.expires>Date.now())items.set(g.id,g);else outdated.push(name)
+       }catch(_){}
+     }
+     for(const k of outdated)localStorage.removeItem(k)
+   }catch(_){noStorage=true}
+   return Array.from(items.values()).filter(g=>g.expires>Date.now()).sort((a,b)=>finish(b)-finish(a))
+ }
+ function remember(g){
+   try{localStorage.setItem(scope+g.id,JSON.stringify(g));if(!localStorage.getItem(scope+g.id))throw Error('store');return true}
+   catch(_){temporary.set(g.id,g);noStorage=true;return false}
+ }
+ function forget(g){
+   temporary.delete(g.id);try{localStorage.removeItem(scope+g.id)}catch(_){}
+ }
+ function say(text='',problem=false){
+   const el=$('giftStatus');el.hidden=!text;el.classList.toggle('problem',problem);el.textContent=text
+ }
+ async function copy(link,done,field){
+   try{
+     await navigator.clipboard.writeText(link);done(link.includes('?card=')?'小图链接已复制，请确认发出的长网址完整。':'专属链接已复制，可以发给朋友了。')
+   }catch(_){
+     if(field){field.focus();field.select();field.setSelectionRange(0,field.value.length);
+       try{if(document.execCommand('copy')){done('链接已复制，可以发给朋友了。');return}}catch(_){}
+     }
+     done(field?'请长按选中的完整链接复制。':'请从浏览器地址栏复制完整网址。')
+   }
+ }
+ function guest(){
+   root.classList.add('guest');
+   $('albumTitle').textContent='送给你的圣诞树';
+   $('albumActions').hidden=true;$('clearConfirm').hidden=true;$('guestTools').hidden=false;
+   $('selectedSlot').textContent='轻点照片查看大图';$('countPhotos').textContent=received.count+' / 8';
+   $('countPhotos').parentNode.firstChild.nodeValue='礼物里的照片 ';
+   $('savedNote').textContent=gift.card?'小图版 · 照片在链接中，无法撤回，不会改动你的相册。':'只在这条链接里展示，不会改动你的相册。';
+   $('guestCopy').textContent=gift.card?'复制小图链接':'复制专属链接';
+   album.say((gift.card?'小图展示至 ':'可打开至 ')+format(received.expires));
+   $('myRoom').href=startPath;
+   $('guestCopy').onclick=()=>copy(T.url(gift),s=>album.say(s));
+   Array.from($('grid').children).forEach((b,j)=>{
+     const p=album.room.photos[Book.albumOrder[j]];
+     if(p.custom)b.querySelector('span').textContent='圣诞留影 '+(j+1);
+     b.removeAttribute('aria-pressed');b.onclick=()=>album.view(j)
+   })
+ }
+ function draw(a){
+   if(visiting){guest();return}
+   const has=a.room.photos.some(p=>p.custom);
+   $('openGift').hidden=SnowWeb.offline||(!has&&!history().length);
+   $('openGiftLabel').textContent=has?'生成专属链接':'管理已发链接';
+   $('openGift').disabled=a.busy;
+ }
+ function close(){
+   ++serial;
+   if(pending){pending.abort();pending=null}
+   selected=null;entries=[];view='';
+   $('giftPanel').hidden=true;$('albumHome').hidden=false;$('albumMark').hidden=false;
+   $('miniChoice').open=false;working(false);
+   $('giftUrl').value='';$('giftOpen').removeAttribute('href');
+   $('giftPreview').textContent='';$('giftList').textContent='';
+   $('albumTitle').textContent=visiting?'送给你的圣诞树':'树上的回忆';
+   root.scrollTop=0
+ }
+ function panel(name){
+   view=name;root.scrollTop=0;
+   $('albumMark').hidden=true;$('albumHome').hidden=true;$('giftPanel').hidden=false;
+   $('albumTitle').textContent=({create:'送出这棵圣诞树',success:'礼物已备好',list:'我的专属链接',record:'专属链接'})[name];
+   $('giftNew').hidden=name!=='create';$('giftResult').hidden=name!=='success'&&name!=='record';
+   $('giftHistory').hidden=name!=='list';
+   $('otherGifts').hidden=name==='list'||!history().length;
+   $('giftBack').textContent='返回相册';$('giftAlt').hidden=$('miniInstead').hidden=true;
+   $('giftConfirm').hidden=true;$('extraGift').hidden=false;$('giftButtons').hidden=false;
+   $('giftDelete').disabled=$('giftKeep').disabled=false;
+   say()
+ }
+ function duration(n){
+   days=n;
+   $('giftChoices').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.days===n)))
+ }
+ function start(){
+   if(visiting||SnowWeb.offline||album.busy||pending)return;
+   entries=Book.albumOrder.filter(i=>album.room.photos[i].custom).map(id=>({id,image:album.room.photos[id].image,src:album.room.photos[id].src}));
+   if(!entries.length){listing();return}
+   panel('create');duration(30);$('miniChoice').open=false;
+   const box=$('giftPreview');box.textContent='';
+   const few=entries;box.classList.toggle('many',few.length>4);
+   few.forEach(({src},i)=>{
+     const img=document.createElement('img');img.alt='';img.src=src;
+     img.style.setProperty('--turn',((i-(few.length-1)/2)*(few.length>4?3:6))+'deg');box.appendChild(img)
+   });
+   $('giftSummary').textContent='将送出换好的 '+entries.length+' 张照片 · 选择有效期';
+   $('noHistory').hidden=!noStorage;
+   working(false);$('makeGift').focus({preventScroll:true})
+ }
+ function working(active){
+   $('giftBack').textContent=active?'取消生成':'返回相册';
+   $('makeGift').disabled=$('makeMini').disabled=active;
+   $('otherGifts').disabled=active;
+   $('giftChoices').querySelectorAll('button').forEach(b=>b.disabled=active);
+   $('giftNew').setAttribute('aria-busy',String(active))
+ }
+ function receipt(g,just=false){
+   selected=g;panel(just?'success':'record');
+   $('giftWhen').textContent=g.count+' 张照片 · '+(g.card?'展示至 ':'有效至 ')+format(g.expires);
+   $('miniNotice').hidden=!g.card;$('giftRemove').hidden=!!g.card;
+   $('giftCopy').textContent=g.card?'复制小图链接':'复制专属链接';
+   $('giftUrl').setAttribute('aria-label',g.card?'小图链接':'专属链接');
+   $('miniInstead').hidden=!!g.card||!just||!entries.length;
+   if(g.card)$('albumTitle').textContent='小图链接已备好';
+   $('giftUrl').value=T.url(g);
+   $('giftOpen').href=T.url(g);
+   $('giftSystem').hidden=typeof navigator.share!=='function';
+   $('giftCopy').focus({preventScroll:true});
+   say(g.card?'这份小图仅存于长链接中，关闭前记得复制。':noStorage?'请保留此页面，以便提前撤回链接。':'复制完整链接，朋友打开就能看到这棵树。',noStorage&&!g.card)
+ }
+ async function generate(mini=false){
+   if(pending||view!=='create'||album.busy||!entries.length||visiting||SnowWeb.offline)return;
+   const code=++serial,job=pending=new AbortController();
+   const status=s=>{if(serial===code)say(s)};
+   working(true);$('giftAlt').hidden=true;
+   try{
+     const g=await (mini?TreeCard.make:T.send)(entries,days,job.signal,status);
+     if(serial!==code){if(!mini)T.revoke(g).catch(()=>{});return}
+     if(mini?!TreeCard.valid(g):!okay(g))throw Error('unverified');
+     if(!mini)remember(g);
+     working(false);receipt(g,true)
+   }catch(error){
+     if(code!==serial)return;
+     working(false);
+     say(message(error)+(mini?'可以保存离线副本发给朋友。':'可以改发小图链接或离线副本。'),true);
+     $('giftAlt').hidden=false;
+     if(!mini)$('miniChoice').open=true;
+     $('giftAlt').scrollIntoView({block:'nearest'})
+   }finally{if(pending===job)pending=null}
+ }
+ function listing(){
+   if(pending||visiting||SnowWeb.offline)return;
+   panel('list');selected=null;
+   const list=$('giftList');list.textContent='';
+   const saved=history();
+   $('giftHistory').querySelector('h3').textContent=saved.length?'本机仍在有效期内的链接':'暂无有效链接';
+   for(const g of saved){
+     const b=document.createElement('button');
+     const info=document.createElement('span');
+     info.textContent=format(finish(g),true)+' · '+g.count+' 张';
+     b.append(info,document.createTextNode('查看'));
+     b.setAttribute('aria-label',info.textContent+'，查看链接');
+     b.onclick=()=>receipt(g);list.appendChild(b)
+   }
+ }
+ async function remove(){
+   if(!selected||selected.card||withdrawing||$('giftConfirm').hidden)return;
+   const g=selected;
+   const seq=serial;withdrawing=true;
+   $('giftDelete').disabled=$('giftKeep').disabled=true;say('正在撤回…');
+   try{
+     await T.revoke(g);forget(g);
+     if(seq===serial&&g===selected){listing();say('链接已撤回，树上的照片仍保留在本机。')}
+   }catch(_){
+     if(seq===serial&&g===selected)say('未能确认撤回，已保留管理记录，请稍后重试。',true)
+   }finally{withdrawing=false;$('giftDelete').disabled=$('giftKeep').disabled=false}
+ }
+ function confirmOff(show){
+   $('giftConfirm').hidden=!show;$('extraGift').hidden=show;$('giftButtons').hidden=show;
+   if(show){say();$('giftKeep').focus({preventScroll:true})}
+ }
+ function attach(a){
+   album=a;
+   if(SnowWeb.offline||visiting)return;
+   try{localStorage.setItem(scope+'check','1');localStorage.removeItem(scope+'check')}catch(_){noStorage=true}
+   root.addEventListener('close',close);
+   $('openGift').onclick=start;
+   for(const b of $('giftChoices').querySelectorAll('button'))b.onclick=()=>duration(+b.dataset.days);
+   $('makeGift').onclick=()=>generate(false);
+   $('makeMini').onclick=()=>generate(true);
+   $('miniInstead').onclick=()=>{
+     if(!entries.length||view!=='success'||selected?.card)return;
+     selected=null;panel('create');$('miniChoice').open=true;
+     $('makeMini').focus({preventScroll:true});$('makeMini').scrollIntoView({block:'nearest'})
+   };
+   $('giftBack').onclick=()=>{close();album.show();$('openGift').focus({preventScroll:true})};
+   $('otherGifts').onclick=listing;
+   $('giftCopy').onclick=()=>{if(!selected)return;const g=selected;copy(T.url(g),s=>{if(selected===g)say(s)},$('giftUrl'))};
+   $('giftUrl').onclick=()=>{$('giftUrl').select()};
+   $('giftSystem').onclick=async()=>{
+     if(!selected)return;
+     try{await navigator.share({title:'送你一棵圣诞树',url:T.url(selected)})}
+     catch(e){if(e.name!=='AbortError')say('请点「复制专属链接」后发送。')}
+   };
+   $('giftRemove').onclick=()=>confirmOff(true);$('giftKeep').onclick=()=>confirmOff(false);
+   $('giftDelete').onclick=remove;
+   $('saveInstead').onclick=()=>{close();album.show();album.download()};
+   window.addEventListener('storage',e=>{
+     if(!root.open||!e.key?.startsWith(scope)||pending||withdrawing)return;
+     if(view==='list'||(selected&&e.key===scope+selected.id&&!e.newValue))listing();
+     else if(!view)draw(album)
+   })
+ }
+ function controls(){
+   if(visiting){
+     $('copyLink').textContent=gift.card?'复制小图链接':'复制专属链接';
+     $('copyLink').onclick=()=>copy(T.url(gift),s=>{$('linkTip').textContent=s});
+     $('roomLink').hidden=true;$('linkTip').textContent='点「相册」看朋友送来的照片，也能回到自己的书房。';
+     $('albumKey').title='查看礼物里的照片'
+   }
+ }
+ return {visiting,loadGuest,attach,draw,fail,angle,controls,close}
 })();
 
 /* Coordinate system shared by the room's geometry, particles and hit targets. */
@@ -1489,7 +2223,7 @@ Object.assign(K,{CanvasLights,WebGLStage,PackedSprites,makeLights});
  const config={x:X0,apex:apex0,base:base0,r:R0,h:base0-apex0,cam,star:starTop};
  // Pairs share a branch tier on opposite sides. Album slots 0,3 and 6 face the viewer on entry.
  const phases=[.28,.28+PI,-.766+PI,-.766,.724+PI,-.484,.724,-.484+PI];
- const levels=[.265,.263,.441,.455,.612,.807,.621,.799];
+ const levels=[.265,.263,.441,.455,.612,.807,.621,.799];K.ornamentPhases=phases;
  function metrics(v){
    const a=K.ring(v),x=(a.x-v.x)/v.s,y=(a.y-v.y)/v.s;
    return {x,y,rx:a.rx/v.s,ry:a.ry/v.s}
@@ -3528,7 +4262,8 @@ K.AudioRoom=AudioRoom
      $('recoverPhotos').onclick=()=>{if(!this.busy){$('backupFile').value='';$('backupFile').click()}};
      $('backupFile').onchange=e=>this.inspectCopy(e.target.files[0]);
      $('album').addEventListener('close',()=>{this.cancel();this.manual=false;this.focus=this.firstFree()});
-     if(!SnowWeb.offline){
+     TreeGift.attach(this);
+     if(!SnowWeb.offline&&!TreeGift.visiting){
        window.addEventListener('pageshow',e=>{if(e.persisted)this.refresh()});
        document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.refresh()});
        try{
@@ -3538,6 +4273,7 @@ K.AudioRoom=AudioRoom
      }
    }
    async restore(){
+     if(TreeGift.visiting){await TreeGift.loadGuest(this,photo,picture);return}
      await this.store.open();
      await this.refresh(true);
      this.focus=this.firstFree()
@@ -3608,12 +4344,14 @@ K.AudioRoom=AudioRoom
      $('restoreOne').textContent='还原第 '+(this.focus+1)+' 格';
      $('reset').hidden=$('export').hidden=!total;
      $('countPhotos').textContent=total+' / 8';
-     $('savedNote').textContent=SnowWeb.offline?'离线副本 · 修改后请重新下载，图片只在本机处理。':this.unsaved||this.store.mode==='session'?'保存受限 · 照片仅在当前页面，请下载副本备份。':total?'已存于此浏览器 · 照片不会上传，分享网址仍是原图。':'仅保存在此浏览器，不上传。清除网站数据会删除照片。';
+     $('savedNote').textContent=SnowWeb.offline?'离线副本 · 修改后请重新下载，图片只在本机处理。':this.unsaved||this.store.mode==='session'?'保存受限 · 照片仅在当前页面，请下载副本备份。':total?'已存于此浏览器 · 生成专属链接时才会上传加密副本。':'普通换图只存本机。换好后可生成专属链接送给朋友。';
      $('savedNote').classList.toggle('limited',this.unsaved||this.store.mode==='session');
      for(const id of ['recoverPhotos','reset','restoreOne','clearAlbum','keepAlbum','export'])$(id).disabled=this.busy;
      $('export').setAttribute('aria-disabled',String(this.busy));
+     TreeGift.draw(this);
    }
    show(){
+     if(TreeGift.visiting){this.focus=-1;this.cancel();this.draw();return}
      if(!this.manual)this.focus=this.firstFree();
      this.cancel();this.draw();
      this.say(this.focus<0?'八个相坠都有你的回忆了。':'点选相坠可以指定位置，多选时会跳过其他已换照片。')
@@ -4438,13 +5176,13 @@ async function boot(){
  if(lights.kind!=='webgl2')plane.hidden=true;
  else lights.setGlass(engine.weather.mask(create));
  album=new K.Album(engine,fresh,pick,raw);
- await album.restore();
+ await album.restore();angle=TreeGift.angle(K.ornamentPhases,angle);
  resize();
  await layers.play.stream?.prime(v,angle);
- SnowWeb.controls();controls();resize();refresh();ready=true;draw(performance.now());shell.classList.add('ready');SnowWeb.ready();
+ SnowWeb.controls();controls();TreeGift.controls();resize();refresh();ready=true;draw(performance.now());shell.classList.add('ready');SnowWeb.ready();if(TreeGift.visiting)setTimeout(()=>note('你收到了一棵圣诞树，点相坠看看吧。',3300),650);
  layers.play.prepare();
 }
-boot().catch(e=>{SnowWeb.fail();console.error(e)});
+boot().catch(e=>{if(!TreeGift.fail(e)){SnowWeb.fail();console.error(e)}});
 })();
 
 </script>
