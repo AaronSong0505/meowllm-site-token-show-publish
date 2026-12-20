@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#180e0c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+7tRdbTPwuIRv/7/GtBE9IYZEjgl3vfOecfSdTPgcKw=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data: https://meow-tree-gifts.liuzijun1996.chatgpt.site; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cY940fbUYNBtxvXXwUF2UKVoZffMxjZ1XU1xpj0ir5w=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data: https://meow-tree-gifts.liuzijun1996.chatgpt.site; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex"><title>扣总的圣诞书房 · 轻量版</title>
 <meta name="description" content="转动星光，摘下相片，点燃壁炉。雪落窗前，沙发上的扣总也在等你摸摸头。">
@@ -448,23 +448,41 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
  #giftPanel .giftCopy,#giftPanel #giftSummary{font-size:13px;line-height:1.45;margin:6px auto}
 }
 
-#miniChoice{margin:5px 0 0}
-#miniChoice summary,#giftPanel #miniInstead{cursor:pointer;color:#f7d6ac;font:inherit;font-size:14px;padding:9px 5px;line-height:1.55;text-align:center;min-height:40px}
-#miniChoice[open] summary,#giftPanel #miniInstead{text-decoration:underline;text-underline-offset:4px}
-#miniChoice[open]{margin-top:9px;border-radius:14px;padding:0 12px 12px;background:#150a0945}
-#giftPanel #miniChoice .giftCopy{margin:0 auto 10px;font-size:13px;line-height:1.55;text-align:left}
-#giftPanel #miniChoice #makeMini{min-height:42px;font-size:14px}
-#giftPanel #miniInstead{display:block;margin:5px auto 0;font-size:13px}
-#giftPanel #miniNotice{color:#ffdbb6;font-size:13px;line-height:1.62;margin:9px auto}
-#giftPanel #giftUrl{font-size:16px;line-height:1.4;height:116px;overflow:auto}
-#giftPanel #giftAlt button{margin:8px auto 2px}
-@media(max-width:420px){#giftPanel #giftUrl{height:110px;font-size:14px;line-height:1.5}}
-@media(max-width:350px),(max-height:495px){#giftPanel #giftUrl{font-size:13px;line-height:1.4;height:98px}#giftPanel #miniChoice summary{font-size:13px}}
 
+#giftPanel #makeMini{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin:18px auto 4px}
+#makeMini svg{width:19px;height:19px}
+#deliveryChoice{display:flex;gap:8px;justify-content:space-between;align-items:stretch;margin:10px 0}
+#deliveryChoice button{width:50%;min-height:42px;font-size:14px;line-height:1.3;letter-spacing:0;padding:7px 2px;color:#f1d1ae;border:1px solid #d8aa7644;border-radius:12px;background:#2b1512}
+#deliveryChoice [aria-pressed=true]{background:#671d24;border-color:#e6b16e;color:#ffe9bb}
 #giftPreview.many img{width:min(42px,10.4vw);height:min(58px,14vw);border-width:2px;border-bottom-width:6px}
-#giftPreview.many img+img{margin-left:-6px}
-#giftPreview.many{min-height:64px}
-@media(max-height:670px){#giftPreview.many{min-height:48px}}
+#giftPreview.many img+img{margin-left:-6px}#giftPreview.many{min-height:64px}
+#inviteFrame{margin:12px auto 9px;width:fit-content}
+#inviteFrame img{display:block;max-width:100%;height:clamp(156px,32dvh,316px);width:auto;border-radius:7px;border:1px solid #dcb17d;box-shadow:0 4px 15px #120806a1;user-select:auto;-webkit-touch-callout:default;touch-action:manipulation}
+#giftPanel #giftButtons{gap:9px;flex-wrap:nowrap}
+#giftPanel #giftButtons .pill{display:inline-flex;justify-content:center;align-items:center;flex:1 1 auto;font-size:14px;letter-spacing:0;padding:9px 12px;text-decoration:none;min-height:44px;white-space:nowrap}
+#inviteDownload{color:#ffe0af}
+#giftPanel #extraGift{gap:3px 9px;margin-top:3px}
+#giftPanel #extraGift a,#giftPanel #extraGift button,#giftText summary,#giftPanel #miniInstead{font-size:14px;letter-spacing:0;padding:6px 2px;line-height:1.5;min-height:36px}
+#giftPanel #extraGift button:not(#giftRemove),#giftText summary,#giftPanel #miniInstead{color:#eecda0;cursor:pointer}
+#giftPanel #miniInstead{font-size:13px;display:block;margin:4px auto;text-decoration:underline;text-underline-offset:4px}
+#giftPanel #giftWhen{font-size:14px;margin:3px auto 8px;color:#ffe6b7}
+#giftPanel #miniNotice,#giftPanel #giftStatus{font-size:13px;line-height:1.55;margin:8px auto}
+#giftPanel #giftStatus.problem{color:#ffd4b5}
+#giftText summary{font-size:13px;min-height:32px}
+#giftPanel #giftUrl{font-size:16px;height:118px;line-height:1.38;overflow:auto;margin:6px auto 8px}
+#giftPanel #giftAlt button{margin:8px auto 2px}
+#giftPanel .giftNav{margin:6px auto 0}
+@media(max-height:680px){
+ #giftPreview.many{min-height:44px}
+ #giftPanel #makeMini{margin-top:10px}
+ #inviteFrame img{height:min(29dvh,200px)}
+ #giftPanel .giftNav{margin:0}
+}
+@media(max-width:350px){
+ #giftPanel #giftButtons .pill{font-size:13px;padding:7px 8px}
+ #giftPanel #extraGift a,#giftPanel #extraGift button,#deliveryChoice button{font-size:13px}
+}
+@media(max-height:480px){#inviteFrame img{height:148px}}
 </style>
 </head><body>
 <svg class="symbols" aria-hidden="true"><symbol viewBox="0 0 24 24" id="i-heart"><path fill="currentColor" stroke-width="1" d="M12 20.6C10.5 19.4 2.4 14 2.4 8.7c0-5.5 6.7-7.1 9.6-2.4 2.8-4.7 9.6-3.1 9.6 2.4 0 5.2-8.1 10.7-9.6 11.9Z"/><path d="M5.3 9.5c-.15-1.28.48-2.4 1.63-2.86" fill="none" stroke="#fff6cc" stroke-width="1.6"/></symbol>
@@ -573,7 +591,7 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
  </div>
  <div id="guestTools" class="callrow" hidden>
    <button class="primary pill" id="guestCopy">复制专属链接</button>
-   <a class="line pill" id="myRoom" rel="noreferrer" href="/?room=gift1">我的书房</a>
+   <a class="line pill" id="myRoom" rel="noreferrer" href="/?room=cn1">我的书房</a>
  </div>
  <p class="privacy" id="savedNote" role="status"></p>
  </div>
@@ -586,28 +604,39 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
     <button type="button" data-days="7" aria-pressed="false">7 天</button>
     <button type="button" data-days="30" aria-pressed="true">30 天</button>
    </div>
-   <p class="giftCopy">生成时会把加密照片上传到分享服务。拿到完整链接的人都能查看和转发。送出后再换图，旧链接里的照片不变。</p>
-   <p class="limited giftCopy" id="noHistory" hidden>本机无法长期保存撤回凭证。关闭网页后，可能只能等链接自行到期。</p>
-   <button class="primary pill" id="makeGift"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg>生成链接</button>
-   <details id="miniChoice">
-    <summary>网络不通？试试小图链接</summary>
-    <p class="giftCopy" id="miniInfo">缩略图直接放进长链接，无需上传。到期后页面停止展示，小图仍可从网址提取，无法撤回。请勿放私密照片。</p>
-    <button class="line pill" id="makeMini" aria-describedby="miniInfo">生成小图链接</button>
-   </details>
+   <div id="deliveryChoice" role="group" aria-label="分享方式" hidden>
+    <button id="useCloud" type="button" aria-pressed="false">清晰 · 可撤回</button>
+    <button id="useLocal" type="button" aria-pressed="true">直达 · 不上传</button>
+   </div>
+   <div id="cloudGift" hidden>
+    <p class="giftCopy">照片在本机加密后存入新加坡的 Neon 服务，保留至所选期限。拿到完整链接的人都能查看和转发。之后换图不会改动已发出的礼物。</p>
+    <p class="limited giftCopy" id="noHistory" hidden>本机无法长期保存撤回凭证。关闭网页后，可能只能等链接自行到期。</p>
+    <button class="primary pill" id="makeGift"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg>生成清晰链接</button>
+   </div>
+   <div id="miniChoice">
+    <p class="giftCopy" id="miniInfo">把缩略图放进链接和分享卡，无需上传。到期后页面停止展示，小图仍可从网址提取，无法撤回。请勿放私密照片。</p>
+    <button class="primary pill" id="makeMini" aria-describedby="miniInfo"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg>生成直达链接</button>
+   </div>
   </div>
   <div id="giftResult" hidden>
-   <div class="seal" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg></div>
    <p id="giftWhen"></p>
-   <p class="giftCopy" id="miniNotice" hidden>小图藏在链接里，无法撤回。聊天软件可能截断长网址，请复制完整链接。</p>
-   <textarea id="giftUrl" aria-label="专属链接" readonly spellcheck="false" rows="3"></textarea>
+   <div id="inviteFrame" hidden>
+    <img id="invitePicture" alt="圣诞书房分享卡，识别图中二维码可直接打开这棵树">
+   </div>
+   <p id="miniNotice" class="giftCopy" hidden>直达版是缩略图，无法撤回。若网址被截断，请把分享卡原图发给朋友。</p>
    <div class="callrow" id="giftButtons">
     <button class="primary pill" id="giftCopy">复制专属链接</button>
-    <button class="line pill" id="giftSystem" hidden>分享</button>
+    <a id="inviteDownload" class="line pill" download="送你一棵圣诞树.png" hidden>保存分享卡</a>
    </div>
    <div class="callrow" id="extraGift">
     <a id="giftOpen" rel="noreferrer noopener" target="_blank">预览这棵树</a>
+    <button class="quiet" id="giftSystem" hidden>分享链接</button>
+    <button class="quiet" id="inviteSystem" hidden>发分享卡</button>
     <button class="quiet" id="giftRemove">撤回链接</button>
    </div>
+   <details id="giftText"><summary>查看完整网址</summary>
+     <textarea id="giftUrl" aria-label="专属链接" readonly spellcheck="false" rows="3"></textarea>
+   </details>
    <div id="giftConfirm" hidden>
     <p class="giftCopy">撤回后，别人将无法重新打开。已经保存的副本不受影响。</p>
     <div class="callrow"><button class="line pill" id="giftKeep">取消</button><button class="primary pill" id="giftDelete">确认撤回</button></div>
@@ -615,7 +644,7 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
   </div>
   <p id="giftStatus" role="status" aria-live="polite" hidden></p>
   <div id="giftAlt" hidden><button class="line pill" id="saveInstead">保存离线副本</button></div>
-  <button class="quiet" id="miniInstead" hidden>朋友打不开？另做一份小图链接</button>
+  <button class="quiet" id="miniInstead" hidden>另做一份无需上传的直达链接</button>
   <div id="giftHistory" hidden><h3>本机生成的链接</h3><div id="giftList"></div>
    <p class="giftCopy">请在此浏览器管理或撤回。清除网站数据会移除管理记录。</p>
   </div>
@@ -1089,11 +1118,130 @@ window.SnowWeb=(()=>{
  return {scene,image,high,detector,copyURL,offline,saved:travel?.saved,guide,controls,ready,fail:()=>{clearTimeout(slow);recover(true)}}
 })();
 
+/*! QR Code Generator for JavaScript. Copyright (c) 2009 Kazuhiko Arase. MIT License.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+window.TreeQR=(()=>{var t=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},l={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="\u2588",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="\u2588",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("\u2580"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("\u2588\u2588"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("\u53cb");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();return t.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},t})();
+// A gift card is drawn locally, with the complete link encoded in the central QR.
+// No network, no remote styles, no album metadata and no hidden management token.
+window.TreeInvitation=(()=>{
+ 'use strict';
+ function paint(link,expires,small){
+   const q=TreeQR(0,link.length<225?'Q':link.length<1230?'M':'L');
+   q.addData(link,'Byte');q.make();
+   const n=q.getModuleCount(),step=4*Math.floor(1280/(4*(n+10))),edge=n*step;
+   if(step<5)throw Error('length');
+   const c=document.createElement('canvas');c.width=1440;c.height=1920;
+   const g=c.getContext('2d',{alpha:false});
+   const line=(x1,y1,x2,y2,color,w=2)=>{
+     g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineWidth=w;g.strokeStyle=color;g.stroke()
+   };
+   const round=(x,y,w,h,r,color)=>{
+     g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);
+     g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=color;g.fill()
+   };
+   const star=(x,y,r,fill)=>{
+     g.beginPath();
+     for(let k=0;k<8;k++){
+       const a=Math.PI*k/4,d=k%2===0?r:r*.29;
+       g.lineTo(x+d*Math.cos(a),y+d*Math.sin(a))
+     }
+     g.closePath();g.fillStyle=fill;g.fill()
+   };
+   const label=(title,y,size,color,font)=>{
+     g.font=font||('600 '+size+'px "Songti SC","Noto Serif CJK SC","KaiTi","STKaiti",serif');
+     g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(title,720,y,1190)
+   };
+   const cream='#ffedcb',gold='#eec380',honey='#c7955e';
+   const bg=g.createRadialGradient(720,320,50,730,930,1260);
+   bg.addColorStop(0,'#a7353f');bg.addColorStop(.6,'#72192a');bg.addColorStop(1,'#310f1f');
+   g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+   for(const pad of [34,49]){
+     g.strokeStyle=pad===34?gold:'#ae7052';g.lineWidth=pad===34?3:1.5;g.strokeRect(pad,pad,c.width-2*pad,c.height-2*pad)
+   }
+   for(let k=0;k<145;k++){
+     const x=60+(k*811)%1320,y=60+(k*431)%1800;
+     if((y<334||y>1580)&&x>282&&x<1158)continue;
+     g.beginPath();g.arc(x,y,1.2+(k%4)*.85,0,Math.PI*2);g.fillStyle='rgba(254,221,153,.56)';g.fill()
+   }
+   // Paired gold and evergreen sprigs on the four corners.
+   for(const dx of [0,1])for(const dy of [0,1]){
+     g.save();g.translate(dx?1440:0,dy?1920:0);g.scale(dx?-1:1,dy?-1:1);
+     for(const flip of [0,1]){
+       g.save();g.translate(58,58);if(flip)g.transform(0,1,1,0,0,0);
+       line(0,0,228,48,honey,4);
+       for(let j=0;j<16;j++){
+         const x=14+j*13,y=x*.21;
+         line(x,y,x+34,y-13,j%2?'#c2b47c':'#748868',5);
+         line(x,y,x+20,y+26-j*.9,j%3?'#68886b':'#cbad6d',4)
+       }
+       g.restore()
+     }
+     star(137,137,24,gold);star(182,208,9,cream);star(234,180,12,gold);g.restore()
+   }
+   label('Merry Christmas',140,62,gold,'italic 62px Georgia,"Times New Roman",serif');
+   label('送你一棵圣诞树',252,88,cream);
+   for(const a of [-1,1]){line(720+a*42,340,720+a*324,340,honey,2);star(720+a*348,340,9,gold)}
+   star(720,340,23,cream);
+   const side=edge+step*10,top=1000-side/2,left=720-side/2;
+   round(left-10,top-10,side+20,side+20,38,gold);
+   round(left,top,side,side,31,'#ffffff');
+   const x0=Math.floor(720-edge/2),y0=Math.floor(1000-edge/2);
+   g.fillStyle='#190f17';
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(x0+x*step,y0+y*step,step,step);
+   label('识别二维码，打开扣总的圣诞书房',1690,52,cream);
+   const d=new Date(expires);
+   label((small?'小图版 · 展示至 ':'专属礼物 · 有效至 ')+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日',1786,37,gold,'37px system-ui,sans-serif');
+   return c
+ }
+ let generation=0,oldURL='',file=null;
+ const $=s=>document.getElementById(s);
+ const reset=()=>{
+   generation++;
+   if(oldURL){URL.revokeObjectURL(oldURL);oldURL=''}
+   file=null;
+   $('invitePicture').removeAttribute('src');$('inviteDownload').removeAttribute('href');
+   $('inviteFrame').hidden=$('inviteDownload').hidden=$('inviteSystem').hidden=true
+ };
+ function prepare(g,link){
+   reset();
+   const id=generation;
+   if(link.length>2850)return;
+   setTimeout(()=>{
+     if(id!==generation)return;
+     try{
+       const canvas=paint(link,g.expires,g.card);
+       canvas.toBlob(blob=>{
+         canvas.width=canvas.height=1;
+         if(!blob||id!==generation)return;
+         const url=oldURL=URL.createObjectURL(blob);
+         $('invitePicture').src=url;$('inviteDownload').href=url;
+         $('inviteFrame').hidden=$('inviteDownload').hidden=false;
+         try{
+           const f=new File([blob],'送你一棵圣诞树.png',{type:'image/png'});
+           if(navigator.share&&navigator.canShare?.({files:[f]})){
+             file=f;$('inviteSystem').hidden=false
+           }
+         }catch(_){}
+       },'image/png')
+     }catch(_){}
+   },55)
+ }
+ async function share(){
+   if(!file||!navigator.share)return false;
+   try{await navigator.share({files:[file],title:'送你一棵圣诞树'});return true}
+   catch(e){return e.name==='AbortError'}
+ }
+ return {prepare,reset,paint,share}
+})();
+
 // Explicit, local-only sharing when a friend cannot reach the short-link service.
 // A small contact sheet travels in the fragment. This is a copy, not revocable storage.
 window.TreeCard=(()=>{
  'use strict';
- const LIMIT=2820;
+ // Accept cards from the first release. New cards target a link under 1,950 characters.
+ const LIMIT=2820,sendLimit=1416;
  const fail=name=>{throw Object.assign(new Error(name),{giftCode:name})};
  const check=signal=>{if(signal?.aborted)fail('cancel')};
  const encode=b=>btoa(String.fromCharCode(...b)).replace(/\//g,'_').replace(/\+/g,'-').replace(/=+$/,'')+'z';
@@ -1132,8 +1280,8 @@ window.TreeCard=(()=>{
    const header=new Uint8Array(10+3*n),info=new DataView(header.buffer);
    const expires=Math.floor(Date.now()/1000)+days*86400;
    header.set([75,67,1,0]);info.setUint32(4,expires);header[8]=n;
-   const maximum=LIMIT-header.length-4;
-   let jpeg=false,edge=Math.min(224,Math.ceil(228/Math.sqrt(n)/4)*4),q=.64;
+   const maximum=sendLimit-header.length-4;
+   let jpeg=false,edge=Math.min(224,Math.ceil(191/Math.sqrt(n)/4)*4),q=.59;
    try{
      progress('正在本机压缩小图…');
      for(let iteration=0;iteration<9;iteration++){
@@ -1162,7 +1310,7 @@ window.TreeCard=(()=>{
          return {card:true,id:'1',key:encode(payload),expires:expires*1000,days,count:n}
        }
        edge=Math.max(24,4*Math.floor(edge*Math.min(.96,Math.max(.70,Math.sqrt(maximum/bytes.length)))/4));
-       q=Math.max(.18,q-.073)
+       q=Math.max(.12,q-.07)
      }
      fail('miniSize')
    }finally{c.width=c.height=1}
@@ -1205,6 +1353,69 @@ window.TreeCard=(()=>{
  return {make,open,valid}
 })();
 
+// Short links use the app's own anonymous endpoints. Self-contained cards do not call this service.
+window.TreeRoute=(()=>{
+ 'use strict';
+ const host=null;
+ const enabled=!!(host?.api&&host?.guest);
+ let token='',until=0;
+ const fail=code=>{throw Object.assign(Error(code),{giftCode:code})};
+ const authOptions={cache:'no-store',mode:'cors',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'};
+ const asText=b=>{let s='';for(let i=0;i<b.length;i+=12288)s+=btoa(String.fromCharCode(...b.subarray(i,i+12288)));return s};
+ const asBytes=s=>{
+   if(typeof s!=='string'||s.length<96||s.length>2533336)fail('broken');
+   try{const a=atob(s),b=new Uint8Array(a.length);for(let i=0;i<a.length;i++)b[i]=a.charCodeAt(i);return b}
+   catch(_){fail('broken')}
+ };
+ async function post(kind,params,signal,report){
+   if(!enabled)fail('unavailable');
+   const ac=new AbortController(),stop=()=>ac.abort();
+   if(signal?.aborted)fail('cancel');
+   let timer;
+   const timeout=n=>{clearTimeout(timer);timer=setTimeout(stop,n)};
+   signal?.addEventListener('abort',stop,{once:true});
+   try{
+     for(let pass=0;pass<2;pass++){
+       if(!token||Date.now()>=until){
+         report?.('正在连接分享服务…');timeout(8000);
+         const auth=await fetch(host.guest+'/token/anonymous',{...authOptions,signal:ac.signal});
+         if(!auth.ok)fail(auth.status===429?'busy':'network');
+         const body=await auth.json();
+         if(typeof body?.token!=='string'||body.token.length>20000)fail('network');
+         token=body.token;until=Date.now()+150000
+       }
+       if(kind==='send')report?.('正在保存加密相册…');
+       timeout(kind==='send'?35000:kind==='open'?24500:11000);
+       const r=await fetch(host.api+'/rpc/christmas_'+kind,{
+         ...authOptions,signal:ac.signal,method:'POST',body:JSON.stringify(params),
+         headers:{'Content-Type':'application/json',Authorization:'Bearer '+token}
+       });
+       if(r.status===401&&!pass){token='';until=0;continue}
+       if(!r.ok)fail(r.status===429?'busy':r.status===413?'size':r.status===402||r.status===503?'unavailable':'network');
+       if(Number(r.headers.get('content-length'))>2550000)fail('broken');
+       const data=await r.json();
+       if(!data||typeof data!=='object')fail('network');
+       if(data.error)fail(['gone','size','owner','busy'].includes(data.error)?data.error:data.error==='full'?'unavailable':'network');
+       return data
+     }
+     fail('network')
+   }catch(e){
+     if(signal?.aborted)fail('cancel');
+     if(e.giftCode)throw e;
+     fail(ac.signal.aborted?'slow':'network')
+   }finally{clearTimeout(timer);signal?.removeEventListener('abort',stop)}
+ }
+ async function send(id,proof,days,packet,signal,report){
+   const params={p_code:id,p_owner_hash:proof,p_days:days,p_packet:asText(packet)};
+   return post('send',params,signal,report)
+ }
+ async function open(id){
+   const r=await post('open',{p_code:id});return {data:asBytes(r.packet),expires:r.expires}
+ }
+ const revoke=(id,secret)=>post('revoke',{p_code:id,p_secret:secret});
+ return {enabled,open,send,revoke}
+})();
+
 // Photo-only transport. No other browser data, filenames or EXIF enter the packet.
 window.TreeTransfer=(()=>{
  'use strict';
@@ -1219,11 +1430,12 @@ window.TreeTransfer=(()=>{
  const join=(...arr)=>{const b=new Uint8Array(arr.reduce((sum,v)=>sum+v.byteLength,0));let off=0;for(const p of arr){b.set(p,off);off+=p.byteLength}return b};
  const keyFor=(raw,op)=>crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,[op]);
  const cipher=iv=>({name:'AES-GCM',iv,additionalData:tag,tagLength:128});
- const url=(g,light=false)=>home+(light?'lite/':'')+(g.card?'?card=':'?tree=')+g.id+'#'+g.key;
+ const url=(g,light=false)=>home+(light?'lite/':'')+(g.card?'?card=':g.route===2?'?gift=':'?tree=')+g.id+'#'+g.key;
  const validGift=g=>g&&idOK(g.id)&&validKey(g.key);
  function readAddress(){
     if(SnowWeb.offline)return null;
     const q=new URLSearchParams(location.search);
+    if(q.has('gift'))return {id:q.get('gift'),route:2,key:location.hash.slice(1)};
     if(q.has('card')&&!q.has('tree'))return {card:true,id:q.get('card'),key:location.hash.slice(1)};
     if(!q.has('tree'))return null;
     return {id:q.get('tree'),key:location.hash.slice(1)}
@@ -1268,7 +1480,7 @@ window.TreeTransfer=(()=>{
    const n=entries.length;
    if(n<1||n>8)problem('empty');
    const pieces=[new Uint8Array([n])];
-   const limit=Math.floor((cap-33-5*n)/n);
+   const limit=Math.floor((Math.min(cap,1270000)-33-5*n)/n);
    for(let j=0;j<n;j++){
      const {id,image}=entries[j];guard(signal);progress('正在整理照片 '+(j+1)+' / '+n);
      const rgb=await compress(image,limit,signal);
@@ -1328,43 +1540,36 @@ window.TreeTransfer=(()=>{
  }
  async function revoke(g){
    if(!idOK(g.id)||!/^[a-f0-9]{64}$/.test(g.owner))problem('owner');
-   const res=await request('revoke/'+g.id,{body:g.owner});
+   const res=g.route===2?await TreeRoute.revoke(g.id,g.owner):await request('revoke/'+g.id,{body:g.owner});
    if(!res.removed)problem('network')
  }
  async function send(entries,days,signal,progress){
    if(!supported())problem('unsupported');
+   if(!TreeRoute.enabled)problem('unavailable');
    if(![1,7,30].includes(days))problem('format');
    const plain=await pack(entries,signal,progress);
    progress('正在本机加密…');guard(signal);
    const owner=hex(random(32)),secret=random(32),iv=random(12);
    const wrap=await crypto.subtle.encrypt(cipher(iv),await keyFor(secret,'encrypt'),plain);
    const packet=join(tag,iv,new Uint8Array(wrap));
-   const spec={proof:await digest(text.encode(owner)),digest:await digest(packet),size:packet.length,days};
-   progress('正在连接分享服务…');
-   const {id}=await request('reserve',{body:JSON.stringify(spec),signal,ms:12500});
-   if(!idOK(id))problem('network');
-   const gift={id,key:b64(secret),owner,count:entries.length,days};
+   const proof=await digest(text.encode(owner)),id=b64(random(16));
+   const gift={id,route:2,key:b64(secret),owner,count:entries.length,days};
    try{
-     progress('正在上传加密相册…');
-     const payload=join(text.encode(owner),packet);
-     let receipt;
-     for(let i=0;i<2;i++){
-       guard(signal);
-       try{receipt=await request('store/'+id,{body:payload,binary:true,signal,ms:42000});break}
-       catch(e){if(i||!['slow','pending','network'].includes(e.giftCode))throw e;progress('正在确认上传结果…')}
-     }
+     guard(signal);
+     const receipt=await TreeRoute.send(id,proof,days,packet,signal,progress);
      if(receipt?.id!==id||!Number.isSafeInteger(receipt.expires)||receipt.expires<1)problem('network');
      gift.expires=receipt.expires;
      guard(signal);
      return gift
-   }catch(e){revoke(gift).catch(()=>{});throw e}
+   }catch(e){if(['cancel','network','slow'].includes(e.giftCode))revoke(gift).catch(()=>{});throw e}
  }
  async function open(g){
    if(g?.card)return TreeCard.open(g);
    if(!validGift(g))problem('incomplete');
    if(!supported())problem('unsupported');
    let key;try{key=raw64(g.key);if(b64(key)!==g.key)problem('incomplete')}catch(e){problem('incomplete')}
-   const {data,expires}=await request('open/'+g.id,{download:true,ms:26500});
+   const {data,expires}=g.route===2?await TreeRoute.open(g.id):await request('open/'+g.id,{download:true,ms:26500});
+   if(!Number.isSafeInteger(expires)||expires<1||data.length>cap||data.length<72||!tag.every((v,i)=>v===data[i]))problem('broken');
    let plain;
    try{plain=await crypto.subtle.decrypt(cipher(data.subarray(4,16)),await keyFor(key,'decrypt'),data.subarray(16))}
    catch(_){problem('broken')}
@@ -1378,7 +1583,7 @@ window.TreeGift=(()=>{
  'use strict';
  const T=TreeTransfer,$=id=>document.getElementById(id),gift=T.readAddress(),visiting=!!gift;
  const scope='kou.christmas.links.v1.',temporary=new Map();
- const startPath=(location.pathname.startsWith('/lite/')?'/lite/':'/')+'?room=gift1';
+ const startPath=(location.pathname.startsWith('/lite/')?'/lite/':'/')+'?room=cn1';
  const message=err=>({
    empty:'先在相册里换入至少一张照片。',unsupported:'请用新版 Chrome 或 Safari 打开书房，再试一次。',
    size:'照片太大，请先减少照片数量或缩小照片。',encode:'暂时无法整理这张图片，请换一张试试。',
@@ -1386,9 +1591,9 @@ window.TreeGift=(()=>{
    forbidden:'当前网络无法访问分享服务。',gone:'这条链接已过期或已撤回。',
    pending:'这棵树还在准备中，请稍后重试。',busy:'生成得有些频繁了，请过一会儿再试。',
    unavailable:'分享服务暂时不可用，请稍后重试。',cancel:'已取消生成。',owner:'缺少本机撤回凭证。',
-   incomplete:'链接不完整。请让朋友点「复制专属链接」，再把完整网址发来。',
+   incomplete:'网址缺少一部分，请让朋友复制完整链接，或发分享卡原图。',
    broken:'这份相册没有成功解开，请重新复制完整链接。',
-   miniBroken:'小图链接不完整，可能被聊天软件截断了。请让朋友重发完整链接或离线副本。',
+   miniBroken:'直达链接不完整，可能被聊天软件截断了。请让朋友重发完整链接或离线副本。',
    miniGone:'这份小图已过展示期限。',miniSize:'链接放不下这些照片，请改用离线副本。'
  })[err?.giftCode]||'暂时没能处理这份相册，请稍后再试。';
  const format=(time,short=false)=>{
@@ -1400,7 +1605,7 @@ window.TreeGift=(()=>{
  const finish=g=>g.expires-g.days*86400000;
  const root=$('album');
  let album,received,request,selected,days=30,entries=[],pending=null,view='',serial=0,withdrawing=false;
- let noStorage=false;
+ let noStorage=false,localOnly=!TreeRoute.enabled;
  if(visiting){
    if(T.validGift(gift)||TreeCard.valid(gift)){
      $('directLite').href=T.url(gift,true);$('refresh').href=T.url(gift,location.pathname.startsWith('/lite/'))
@@ -1422,7 +1627,7 @@ window.TreeGift=(()=>{
    add('h1',gone?'这条链接已失效':invalid?'请检查专属链接':'暂时没能打开礼物');
    add('p',error?.giftCode==='gone'?'它已经到期或被送礼人撤回。可以请朋友重新生成一条链接。':message(error));
    if(!gone&&!invalid){
-     add('p','可以请朋友另发小图链接，或者把相册里的离线副本发给你。');
+     add('p','可以请朋友另发直达链接，或者把相册里的离线副本发给你。');
      const button=add('button','重新打开');button.className='primary pill';button.onclick=()=>location.reload()
    }
    const a=add('a','去我的书房');a.href=startPath;a.rel='noreferrer';return true
@@ -1430,7 +1635,7 @@ window.TreeGift=(()=>{
  async function loadGuest(a,makePhoto,decode){
    $('loadingStatus').textContent='正在挂上朋友的照片…';
    const slow=setTimeout(()=>{
-     $('moreHelp').textContent='连接分享服务有些慢。稍后仍打不开，可请朋友发小图链接或离线副本。';
+     $('moreHelp').textContent='连接分享服务有些慢。稍后仍打不开，可请朋友发直达链接或离线副本。';
      $('moreHelp').hidden=$('refresh').hidden=false
    },5500);
    const result=await request;request=null;clearTimeout(slow);
@@ -1495,9 +1700,9 @@ window.TreeGift=(()=>{
  }
  async function copy(link,done,field){
    try{
-     await navigator.clipboard.writeText(link);done(link.includes('?card=')?'小图链接已复制，请确认发出的长网址完整。':'专属链接已复制，可以发给朋友了。')
+     await navigator.clipboard.writeText(link);done(link.includes('?card=')?'直达链接已复制，请确认发出的长网址完整。':'专属链接已复制，可以发给朋友了。')
    }catch(_){
-     if(field){field.focus();field.select();field.setSelectionRange(0,field.value.length);
+     if(field){$('giftText').open=true;field.focus();field.select();field.setSelectionRange(0,field.value.length);
        try{if(document.execCommand('copy')){done('链接已复制，可以发给朋友了。');return}}catch(_){}
      }
      done(field?'请长按选中的完整链接复制。':'请从浏览器地址栏复制完整网址。')
@@ -1509,8 +1714,8 @@ window.TreeGift=(()=>{
    $('albumActions').hidden=true;$('clearConfirm').hidden=true;$('guestTools').hidden=false;
    $('selectedSlot').textContent='轻点照片查看大图';$('countPhotos').textContent=received.count+' / 8';
    $('countPhotos').parentNode.firstChild.nodeValue='礼物里的照片 ';
-   $('savedNote').textContent=gift.card?'小图版 · 照片在链接中，无法撤回，不会改动你的相册。':'只在这条链接里展示，不会改动你的相册。';
-   $('guestCopy').textContent=gift.card?'复制小图链接':'复制专属链接';
+   $('savedNote').textContent=gift.card?'直达小图 · 照片在链接中，无法撤回，不会改动你的相册。':'只在这条链接里展示，不会改动你的相册。';
+   $('guestCopy').textContent=gift.card?'复制直达链接':'复制专属链接';
    album.say((gift.card?'小图展示至 ':'可打开至 ')+format(received.expires));
    $('myRoom').href=startPath;
    $('guestCopy').onclick=()=>copy(T.url(gift),s=>album.say(s));
@@ -1532,7 +1737,7 @@ window.TreeGift=(()=>{
    if(pending){pending.abort();pending=null}
    selected=null;entries=[];view='';
    $('giftPanel').hidden=true;$('albumHome').hidden=false;$('albumMark').hidden=false;
-   $('miniChoice').open=false;working(false);
+   TreeInvitation.reset();$('giftText').open=false;working(false);
    $('giftUrl').value='';$('giftOpen').removeAttribute('href');
    $('giftPreview').textContent='';$('giftList').textContent='';
    $('albumTitle').textContent=visiting?'送给你的圣诞树':'树上的回忆';
@@ -1540,13 +1745,15 @@ window.TreeGift=(()=>{
  }
  function panel(name){
    view=name;root.scrollTop=0;
+   TreeInvitation.reset();$('giftText').open=false;
+   $('giftUrl').value='';$('giftOpen').removeAttribute('href');
    $('albumMark').hidden=true;$('albumHome').hidden=true;$('giftPanel').hidden=false;
    $('albumTitle').textContent=({create:'送出这棵圣诞树',success:'礼物已备好',list:'我的专属链接',record:'专属链接'})[name];
    $('giftNew').hidden=name!=='create';$('giftResult').hidden=name!=='success'&&name!=='record';
    $('giftHistory').hidden=name!=='list';
    $('otherGifts').hidden=name==='list'||!history().length;
    $('giftBack').textContent='返回相册';$('giftAlt').hidden=$('miniInstead').hidden=true;
-   $('giftConfirm').hidden=true;$('extraGift').hidden=false;$('giftButtons').hidden=false;
+   $('giftConfirm').hidden=true;$('giftText').hidden=false;$('extraGift').hidden=false;$('giftButtons').hidden=false;
    $('giftDelete').disabled=$('giftKeep').disabled=false;
    say()
  }
@@ -1554,24 +1761,31 @@ window.TreeGift=(()=>{
    days=n;
    $('giftChoices').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.days===n)))
  }
+ function chooseRoute(local){
+   localOnly=local||!TreeRoute.enabled;
+   $('deliveryChoice').hidden=!TreeRoute.enabled;
+   $('miniChoice').hidden=!localOnly;$('cloudGift').hidden=localOnly;
+   $('useCloud').setAttribute('aria-pressed',String(!localOnly));
+   $('useLocal').setAttribute('aria-pressed',String(localOnly));
+   $('giftSummary').textContent='将送出换好的 '+entries.length+' 张照片 · '+(localOnly?'选择展示时间':'选择有效期');
+   $('noHistory').hidden=localOnly||!noStorage;
+ }
  function start(){
    if(visiting||SnowWeb.offline||album.busy||pending)return;
    entries=Book.albumOrder.filter(i=>album.room.photos[i].custom).map(id=>({id,image:album.room.photos[id].image,src:album.room.photos[id].src}));
    if(!entries.length){listing();return}
-   panel('create');duration(30);$('miniChoice').open=false;
+   panel('create');duration(30);chooseRoute(!TreeRoute.enabled);
    const box=$('giftPreview');box.textContent='';
    const few=entries;box.classList.toggle('many',few.length>4);
    few.forEach(({src},i)=>{
      const img=document.createElement('img');img.alt='';img.src=src;
      img.style.setProperty('--turn',((i-(few.length-1)/2)*(few.length>4?3:6))+'deg');box.appendChild(img)
    });
-   $('giftSummary').textContent='将送出换好的 '+entries.length+' 张照片 · 选择有效期';
-   $('noHistory').hidden=!noStorage;
-   working(false);$('makeGift').focus({preventScroll:true})
+   working(false);$(localOnly?'makeMini':'makeGift').focus({preventScroll:true})
  }
  function working(active){
    $('giftBack').textContent=active?'取消生成':'返回相册';
-   $('makeGift').disabled=$('makeMini').disabled=active;
+   $('makeGift').disabled=$('makeMini').disabled=$('useCloud').disabled=$('useLocal').disabled=active;
    $('otherGifts').disabled=active;
    $('giftChoices').querySelectorAll('button').forEach(b=>b.disabled=active);
    $('giftNew').setAttribute('aria-busy',String(active))
@@ -1580,18 +1794,19 @@ window.TreeGift=(()=>{
    selected=g;panel(just?'success':'record');
    $('giftWhen').textContent=g.count+' 张照片 · '+(g.card?'展示至 ':'有效至 ')+format(g.expires);
    $('miniNotice').hidden=!g.card;$('giftRemove').hidden=!!g.card;
-   $('giftCopy').textContent=g.card?'复制小图链接':'复制专属链接';
-   $('giftUrl').setAttribute('aria-label',g.card?'小图链接':'专属链接');
+   $('giftCopy').textContent=g.card?'复制直达链接':'复制专属链接';
+   $('giftUrl').setAttribute('aria-label',g.card?'直达链接':'专属链接');
    $('miniInstead').hidden=!!g.card||!just||!entries.length;
-   if(g.card)$('albumTitle').textContent='小图链接已备好';
+   if(g.card)$('albumTitle').textContent='直达链接已备好';
+   TreeInvitation.prepare(g,T.url(g));
    $('giftUrl').value=T.url(g);
    $('giftOpen').href=T.url(g);
    $('giftSystem').hidden=typeof navigator.share!=='function';
    $('giftCopy').focus({preventScroll:true});
-   say(g.card?'这份小图仅存于长链接中，关闭前记得复制。':noStorage?'请保留此页面，以便提前撤回链接。':'复制完整链接，朋友打开就能看到这棵树。',noStorage&&!g.card)
+   say(g.card?'关闭前请复制链接或保存分享卡。':noStorage?'请保留此页面，以便提前撤回链接。':'朋友点开链接或识别二维码，就能看到这棵树。',noStorage&&!g.card)
  }
  async function generate(mini=false){
-   if(pending||view!=='create'||album.busy||!entries.length||visiting||SnowWeb.offline)return;
+   if(mini!==localOnly||pending||view!=='create'||album.busy||!entries.length||visiting||SnowWeb.offline)return;
    const code=++serial,job=pending=new AbortController();
    const status=s=>{if(serial===code)say(s)};
    working(true);$('giftAlt').hidden=true;
@@ -1604,9 +1819,9 @@ window.TreeGift=(()=>{
    }catch(error){
      if(code!==serial)return;
      working(false);
-     say(message(error)+(mini?'可以保存离线副本发给朋友。':'可以改发小图链接或离线副本。'),true);
+     say(message(error)+(mini?'可以保存离线副本发给朋友。':'可以改发直达链接或离线副本。'),true);
      $('giftAlt').hidden=false;
-     if(!mini)$('miniChoice').open=true;
+     if(!mini)chooseRoute(true);
      $('giftAlt').scrollIntoView({block:'nearest'})
    }finally{if(pending===job)pending=null}
  }
@@ -1639,6 +1854,7 @@ window.TreeGift=(()=>{
  }
  function confirmOff(show){
    $('giftConfirm').hidden=!show;$('extraGift').hidden=show;$('giftButtons').hidden=show;
+   $('giftText').hidden=show;$('miniInstead').hidden=show||view!=='success';
    if(show){say();$('giftKeep').focus({preventScroll:true})}
  }
  function attach(a){
@@ -1648,11 +1864,15 @@ window.TreeGift=(()=>{
    root.addEventListener('close',close);
    $('openGift').onclick=start;
    for(const b of $('giftChoices').querySelectorAll('button'))b.onclick=()=>duration(+b.dataset.days);
+   $('useLocal').onclick=()=>{if(!pending){chooseRoute(true);say()}};
+   $('useCloud').onclick=()=>{if(!pending){chooseRoute(false);say()}};
+   $('inviteDownload').onclick=()=>say('没出现下载提示时，可以长按分享卡保存原图。');
+   $('inviteSystem').onclick=async()=>{if(!await TreeInvitation.share())say('请先保存分享卡，再把原图发给朋友。')};
    $('makeGift').onclick=()=>generate(false);
    $('makeMini').onclick=()=>generate(true);
    $('miniInstead').onclick=()=>{
      if(!entries.length||view!=='success'||selected?.card)return;
-     selected=null;panel('create');$('miniChoice').open=true;
+     selected=null;panel('create');chooseRoute(true);
      $('makeMini').focus({preventScroll:true});$('makeMini').scrollIntoView({block:'nearest'})
    };
    $('giftBack').onclick=()=>{close();album.show();$('openGift').focus({preventScroll:true})};
@@ -1662,7 +1882,7 @@ window.TreeGift=(()=>{
    $('giftSystem').onclick=async()=>{
      if(!selected)return;
      try{await navigator.share({title:'送你一棵圣诞树',url:T.url(selected)})}
-     catch(e){if(e.name!=='AbortError')say('请点「复制专属链接」后发送。')}
+     catch(e){if(e.name!=='AbortError')say('请点复制链接或保存分享卡后发送。')}
    };
    $('giftRemove').onclick=()=>confirmOff(true);$('giftKeep').onclick=()=>confirmOff(false);
    $('giftDelete').onclick=remove;
@@ -1675,7 +1895,7 @@ window.TreeGift=(()=>{
  }
  function controls(){
    if(visiting){
-     $('copyLink').textContent=gift.card?'复制小图链接':'复制专属链接';
+     $('copyLink').textContent=gift.card?'复制直达链接':'复制专属链接';
      $('copyLink').onclick=()=>copy(T.url(gift),s=>{$('linkTip').textContent=s});
      $('roomLink').hidden=true;$('linkTip').textContent='点「相册」看朋友送来的照片，也能回到自己的书房。';
      $('albumKey').title='查看礼物里的照片'
@@ -4344,7 +4564,7 @@ K.AudioRoom=AudioRoom
      $('restoreOne').textContent='还原第 '+(this.focus+1)+' 格';
      $('reset').hidden=$('export').hidden=!total;
      $('countPhotos').textContent=total+' / 8';
-     $('savedNote').textContent=SnowWeb.offline?'离线副本 · 修改后请重新下载，图片只在本机处理。':this.unsaved||this.store.mode==='session'?'保存受限 · 照片仅在当前页面，请下载副本备份。':total?'已存于此浏览器 · 生成专属链接时才会上传加密副本。':'普通换图只存本机。换好后可生成专属链接送给朋友。';
+     $('savedNote').textContent=SnowWeb.offline?'离线副本 · 修改后请重新下载，图片只在本机处理。':this.unsaved||this.store.mode==='session'?'保存受限 · 照片仅在当前页面，请下载副本备份。':total?(TreeRoute.enabled?'照片已存本机 · 仅生成清晰链接时才上传加密副本。':'照片已存本机 · 可将缩略图随链接或分享卡送出。'):'普通换图只存本机。换好后可生成专属链接送给朋友。';
      $('savedNote').classList.toggle('limited',this.unsaved||this.store.mode==='session');
      for(const id of ['recoverPhotos','reset','restoreOne','clearAlbum','keepAlbum','export'])$(id).disabled=this.busy;
      $('export').setAttribute('aria-disabled',String(this.busy));
