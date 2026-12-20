@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#180e0c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CY5N1Vlfxh1h4hrU1mGxRjmm1dRNoJedGnq8GeaZn+Y=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W44Lc2Dfb6kZGInbj83IjB+6dKVZ60YtzgMC6eeFUKE=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>扣总的圣诞书房 · 会旋转的圣诞树</title>
 <meta name="description" content="转动星光，摘下相片，点燃壁炉。雪落窗前，沙发上的扣总也在等你摸摸头。">
@@ -310,6 +310,70 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
 
 #earlyRescue{visibility:hidden;animation:rescue 0s 8s forwards}
 @keyframes rescue{to{visibility:visible}}
+
+/* Mobile album. Selection, automatic save state and account-free export. */
+#album,#guide{overscroll-behavior:contain;max-height:calc(95vh - var(--top) - var(--safe));max-height:calc(98dvh - var(--top) - var(--safe));-webkit-overflow-scrolling:touch}
+#album{width:min(494px,95vw);padding:23px 24px 18px}
+#album .cap{margin:0 auto 6px}
+#slotBar,#grid,#album .privacy{max-width:428px;margin-left:auto;margin-right:auto}
+#slotBar{display:flex;align-items:center;justify-content:space-between;margin-top:19px;font-size:12px;letter-spacing:.035em;color:#cfaf8f}
+#selectedSlot{color:#ffe4af;font-size:13px}#countPhotos{font:normal 15px Georgia,serif;color:#ffe3b5}
+#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 11px;margin-top:12px;margin-bottom:0}
+#grid button{width:100%;min-width:0;gap:6px;padding:0;line-height:1.42;color:#d6baa2;font-size:12px}
+#grid button span{display:block;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#grid button img{aspect-ratio:1;display:block;width:100%;height:auto;border-radius:11px}
+#grid button b{top:4px;left:4px;right:auto;width:19px;height:19px;border-radius:7px;font:600 12px/1 Georgia,serif;color:#fff1cd;background:#28130fd9}
+#grid button[aria-pressed=true]{color:#ffdf99}
+#grid button[aria-pressed=true] img{box-shadow:0 0 0 2px #ffe4a7,0 0 15px #edb36156}
+#grid button[aria-pressed=true] b{background:#ffe3a1;color:#432613}
+#album .callrow{gap:10px;align-items:center}
+#album .pill{padding:0 20px;min-height:43px}
+#album #albumTip{font-size:12.5px;color:#ecd4ba;line-height:1.6;min-height:1.6em;margin:14px auto}
+#album .albumTools{margin-top:9px;gap:4px 12px}
+#album .albumTools:has(>button:not([hidden])){min-height:34px}
+#album .quiet{display:flex;margin:0;font-size:12.5px;padding:7px 4px;min-height:36px;letter-spacing:0}
+#album #export{color:#ffe1a6}#album #export svg{width:15px;height:15px}
+#album #directSave{display:block;margin:6px auto 10px;color:#ffddac;font-size:14px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#album .privacy{font-size:12px;margin-top:9px;line-height:1.55;padding-top:12px;border-top:1px solid #c6a47342;color:#c6aa90}
+#album .limited,#guide .warn{color:#ffbc9b}
+#cameraCheck,#cameraView{border:1px solid #ffda9859;overflow:hidden;border-radius:16px;background:#1a0e0c;position:relative;isolation:isolate}
+#cameraCheck{height:min(29vh,190px);max-width:250px;margin:18px auto 12px}
+#cameraCheck video,#cameraView video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+#guide.starting ul,#guide.starting h2+p,#guide.starting #enable{display:none}
+#guide.starting #notice{min-height:24px;margin-bottom:12px}
+#camProgress{width:72%;height:5px;border-radius:4px;accent-color:#ebc88e;background:#301514;display:block;margin:5px auto 16px;overflow:hidden;border:0}
+#camProgress::-webkit-progress-bar{background:#55372a}#camProgress::-webkit-progress-value{background:#efc485}
+#cameraView{width:103px;height:78px;position:absolute;top:calc(100% + 8px);left:0;box-shadow:0 2px 8px #1a0c0b38;pointer-events:none}
+#cameraBadge{align-items:flex-start;pointer-events:none}#camOff{pointer-events:auto}
+#cameraBadge:not([hidden])~footer{z-index:4}
+#soundRack{position:fixed;pointer-events:none;height:1px;width:1px;overflow:hidden;bottom:0;left:0;z-index:-1}
+#soundRack audio{display:block;width:1px;height:1px}
+#mixer #soundState{margin-top:8px;margin-bottom:8px;color:#ffdfaa}#retrySound{padding:8px 13px;color:#ffd897;margin:7px 0;border-radius:22px;border:1px solid #bf8658}
+.soundIssue::after{content:'!';position:absolute;top:0;right:2px;display:grid;place-items:center;background:#bc4c3d;border-radius:50%;color:#fff2d3;font-size:12px;width:16px;height:16px}
+@media(max-width:460px){
+ #album{padding:18px 17px 14px}#album .pill{font-size:13px;padding:0 15px}
+ #grid{gap:11px 9px}#grid button{font-size:11px}#slotBar{margin-top:15px}
+ #cameraView{width:78px;height:61px}#album .albumTools{gap:0 9px}
+ #album .quiet{font-size:12px}
+}
+@media(max-width:350px){
+ #album{padding:16px 12px 12px}#album .cap{display:none}
+ #album .pill{font-size:12px;padding:0 11px}#grid button{font-size:10.5px}#grid button b{width:17px;height:17px}
+ #album .albumTools{gap:0 6px}#album .quiet{font-size:11.5px}
+ #album #albumTip{margin:9px auto}#album .privacy{margin-top:6px}
+}
+@media(max-height:550px) and (min-width:500px){
+ #album{width:min(610px,95vw);padding:12px 22px}#album .cap{display:none}#grid{grid-template-columns:repeat(8,1fr);max-width:100%}#grid button{font-size:10px}
+ #album #albumTip,#slotBar{margin:9px auto}#slotBar{max-width:100%}#album .privacy{padding-top:7px;margin-top:4px}
+ #cameraView{height:56px;width:75px}
+}
+
+#album .albumTools{gap:0 13px}
+#album .albumTools .quiet{padding:6px 3px}
+#album #recoverPhotos{display:flex;color:#e7c6a3}
+@media(max-width:441px){#album .albumTools{gap:0 7px}#album .albumTools .quiet{padding-left:2px;padding-right:2px}}
+@media(max-width:382px){#album .albumTools:has(#restoreOne:not([hidden])){display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:0}#album .albumTools .quiet{min-height:31px}}
+@media(max-height:650px){#album .cap{display:none}#album .privacy{padding-top:7px;margin-top:3px}#album .albumTools{margin-top:5px}#slotBar{margin-top:10px}}
 </style>
 </head><body>
 <svg class="symbols" aria-hidden="true"><symbol viewBox="0 0 24 24" id="i-heart"><path fill="currentColor" stroke-width="1" d="M12 20.6C10.5 19.4 2.4 14 2.4 8.7c0-5.5 6.7-7.1 9.6-2.4 2.8-4.7 9.6-3.1 9.6 2.4 0 5.2-8.1 10.7-9.6 11.9Z"/><path d="M5.3 9.5c-.15-1.28.48-2.4 1.63-2.86" fill="none" stroke="#fff6cc" stroke-width="1.6"/></symbol>
@@ -363,7 +427,7 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
  <div class="utility"><button class="round glass" id="help" aria-label="玩法提示" title="玩法提示 (?)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg></button>
  <button class="round glass" id="full" title="全屏 (F)" aria-label="全屏"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-full"/></svg></button></div>
 </header>
-<div id="cameraBadge" hidden><button class="glass" id="camOff"><i></i><span>关闭手势</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button><div id="gestureHint"></div></div>
+<div id="cameraBadge" hidden><button class="glass" id="camOff"><i></i><span>关闭手势</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button><div id="gestureHint"></div><div id="cameraView" hidden></div></div>
 <footer class="chrome">
  <div id="cornerLeft"><button id="demo" class="glass pill" aria-label="自动演示" title="自动演示 (D)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>自动演示</span></button></div>
  <nav id="dock" class="glass" aria-label="书房互动">
@@ -386,21 +450,37 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
 </footer>
 <section id="mixer" class="popup" aria-label="声音设置" hidden>
  <div class="popupTitle"><h2>书房的声音</h2><button class="round" id="closeMix" aria-label="关闭声音设置"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
- <div class="mixLine"><button id="fireAudio" aria-label="柴火声开关" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fire"/></svg>柴火声</button><input id="fireVol" type="range" aria-label="柴火音量" min="0" max="100" value="67"></div>
- <div class="mixLine"><button id="melodyAudio" aria-label="圣诞音乐开关" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-music"/></svg>音乐</button><input id="musicVol" aria-label="音乐音量" type="range" min="0" max="100" value="35"></div>
+ <div class="mixLine"><button id="fireAudio" aria-label="柴火声开关" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fire"/></svg>柴火声</button><input id="fireVol" type="range" aria-label="柴火音量" min="0" max="100" value="76"></div>
+ <div class="mixLine"><button id="melodyAudio" aria-label="圣诞音乐开关" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-music"/></svg>音乐</button><input id="musicVol" aria-label="音乐音量" type="range" min="0" max="100" value="50"></div>
  <p id="soundHint">点燃壁炉，就能听见柴火声。</p>
- <button class="minor" id="mute"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mute"/></svg><span>全部静音</span></button>
+ <p id="soundState" role="status" hidden></p><button id="retrySound" hidden>重新开启声音</button><button class="minor" id="mute"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mute"/></svg><span>全部静音</span></button>
 </section>
 <dialog id="album" aria-labelledby="albumTitle">
  <button class="x round" aria-label="关闭相册" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
  <div class="cap"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg></div><h2 id="albumTitle">树上的回忆</h2>
- <div id="grid"></div>
- <p id="albumTip" aria-live="polite">八张相片都会挂到树上，带星号的三张先转到正面。</p>
- <div class="callrow"><button class="primary pill" id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg>换入自己的照片</button>
- <button class="pill line" id="export" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-save"/></svg>保存离线副本</button></div>
- <input id="picker" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
- <p class="privacy">照片只在此设备处理，不会上传。分享网址仍是扣总的原相册。</p>
- <button id="reset" class="quiet" hidden>恢复本页初始照片</button>
+ <div id="slotBar"><span id="selectedSlot"></span><span>我的照片 <b id="countPhotos"></b></span></div>
+ <div id="grid" role="group" aria-label="选择一个相坠"></div>
+ <p id="albumTip" aria-live="polite"></p>
+ <div id="albumActions">
+  <div class="callrow">
+    <button class="primary pill" id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg><span id="chooseLabel">换入自己的照片</span></button>
+    <button class="line pill" id="seePhoto"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg>看大图</button>
+  </div>
+  <div class="callrow albumTools">
+    <button class="quiet" id="restoreOne" hidden>还原这格</button>
+    <button class="quiet" id="reset" hidden>全部还原</button>
+    <button class="quiet" id="recoverPhotos">从副本找回</button>
+    <button class="quiet" id="export" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-save"/></svg>保存离线副本</button>
+  </div>
+  <a id="directSave" download="扣总的圣诞书房·我的相册.html" hidden>直接下载离线网页</a>
+ </div>
+ <div id="clearConfirm" hidden>
+  <p id="clearPrompt"></p>
+  <div class="callrow"><button class="line pill" id="keepAlbum">取消</button><button class="primary pill" id="clearAlbum">确认还原</button></div>
+ </div>
+ <p class="privacy" id="savedNote" role="status"></p>
+ <input id="backupFile" type="file" accept=".html,.htm,text/html" hidden>
+ <input id="picker" type="file" multiple accept="image/*" hidden>
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
  <button class="x round" aria-label="关闭手势说明" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
@@ -409,7 +489,7 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
  <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hand"/></svg><div><b>张开手掌</b>散开星光。移动手掌，选中相坠。</div></li>
   <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pinch"/></svg><div><b>拇指和食指捏合</b>把相片拿近。再张开手放回去。</div></li>
   <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fist"/></svg><div><b>握拳</b>让星光重新聚成圣诞树。</div></li></ul>
- <p id="notice" aria-live="polite">仅在本机识别，不录制、不上传，不用麦克风。首次开启需下载约 10.1 MB，触屏也能玩。</p>
+ <div id="cameraCheck" hidden></div><button class="line pill" id="cameraRetry" hidden>显示预览</button><progress id="camProgress" value="0" max="100" hidden></progress><p id="notice" aria-live="polite">允许相机后，先看到镜像预览。首次识别约下载 7.1 MB。画面仅在本机处理，不录制、不上传，不用麦克风。</p>
  <button class="primary pill" id="enable">开启摄像头</button><button class="quiet" data-close>继续用鼠标或触屏</button>
 </dialog>
 <dialog id="info" aria-labelledby="infoTitle">
@@ -420,13 +500,13 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-spinning"/></svg><div><b>转一转圣诞树</b>左右拖动可以转树，松开后会缓缓转动。点「暂停」固定角度。竖屏可拖动下方小窗平移房间。</div></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gift"/></svg><div><b>拆一份礼物</b>试着点沙发脚边和树下的礼盒，每一份都藏着一张不同的照片。</div></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fire"/></svg><div><b>点燃壁炉</b>点一下炉膛里的木柴，再点一次熄灭。可单独调节柴火声和音乐。</div></li>
- <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg><div><b>摘下相坠</b>每张照片都跟树一起转。点相坠看大图，点「散开星光」一次看全八张。</div></li>
+ <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gallery"/></svg><div><b>摘下相坠</b>每张照片都跟树一起转。点「相册」选格换照片，自动保存在当前浏览器。点「散开星光」可以一次看全八张。</div></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-magic"/></svg><div><b>藏在树上的小彩蛋</b>点亮树顶的星星。想安静坐一会儿，点眼睛隐藏按钮，轻点空白处恢复。</div></li>
  </ul>
  <p class="keys">T 摸摸头　R 旋转　空格 散开　P 相册　L 壁炉<br>M 音乐　D 演示　F 全屏　H 隐藏　V 帧率　Esc 返回</p>
  <div class="share-line"><button class="primary pill" data-close>开始体验</button><button class="pill line" id="copyLink">复制书房网址</button></div><p id="linkTip" role="status">和朋友分享同一棵圣诞树</p><span id="roomLink">https://meowllm.com/</span>
 </dialog>
-<div id="splash"><div aria-hidden="true">✦</div><h1>扣总的圣诞书房</h1>
+<div id="soundRack" aria-hidden="true"></div><div id="splash"><div aria-hidden="true">✦</div><h1>扣总的圣诞书房</h1>
 <p id="loadingStatus" role="status">正在点亮圣诞树</p>
 <span id="progress" aria-hidden="true"><span id="progressBar"></span></span>
 <button class="primary pill" id="tryLite" hidden>打开轻量版</button>
@@ -434,7 +514,7 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
 <a id="directLite" href="/lite/" hidden>换用单页轻量版</a><a id="refresh" href="/" hidden>重新加载</a>
 <p id="earlyRescue">如果画面没有动，请用手机自带浏览器打开 <b>meowllm.com</b></p>
 <noscript>请用支持 JavaScript 的系统浏览器打开 meowllm.com</noscript></div>
-<script type="text/plain" id="notices">Fireplace ambience adapted from Fire Crackle.wav by Dma62, CC0 1.0.
+<script type="application/json" id="roomCopy"></script><script type="text/plain" id="notices">Fireplace ambience adapted from Fire Crackle.wav by Dma62, CC0 1.0.
 https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav
 https://creativecommons.org/publicdomain/zero/1.0/
 Stereo loop, filtering, layers and timing by the local studio.
@@ -662,7 +742,17 @@ For files under tasks/cc/text/language_detector/custom_ops/utils/utf/
 <script>/* Browser-only adapter for the public room. All asset URLs come from the build, never the URL bar. */
 window.SnowWeb=(()=>{
  'use strict';
- const files={"scene":{"url":"/room/scene-dcbd4588c70c.bin","size":1714164,"hash":[220,189,69,136,199,12,148,65,120,80,248,193,74,123,95,214,192,107,18,116,159,112,141,29,6,252,46,221,94,181,45,250],"parts":[["img",0,512262],["letter",512262,561618],["sofa",561618,602864],["sofaWall",602864,915424],["cold",915424,971816],["sticker",971816,1496028],["icon",1496028,1508514],[0,1508514,1534332],[1,1534332,1549400],[2,1549400,1574870],[3,1574870,1605516],[4,1605516,1632084],[5,1632084,1655140],[6,1655140,1686626],[7,1686626,1714164]]},"lite":{"url":"/room/light-fab935531997.bin","size":537990,"hash":[250,185,53,83,25,151,238,36,223,40,143,220,165,5,64,154,188,21,34,7,54,232,163,211,191,15,3,218,88,77,107,173],"parts":[["img",0,203816,2048,2048],["letter",203816,232890,1261,257],["sofa",232890,247256,576,324],["sofaWall",247256,330272,1671,941],["cold",330272,346564,1671,941],["sticker",346564,485496,1402,1122],["icon",485496,489438],[0,489438,495860],[1,495860,499568],[2,499568,505650],[3,505650,512548],[4,512548,519054],[5,519054,524426],[6,524426,531856],[7,531856,537990]]},"hands":{"url":"/room/hands-ad7d4d66a6c4.bin","size":10109974,"hash":[173,125,77,102,166,196,161,220,90,251,168,126,182,55,23,228,140,169,142,102,61,233,142,20,95,219,237,184,80,109,20,254]},"template":{"url":"/room/keepsake-0c8543b98663.bin","size":6864825,"hash":[12,133,67,185,134,99,98,139,189,3,151,222,156,82,234,245,127,144,174,146,176,2,181,105,201,227,94,94,80,72,170,203]}}, $=id=>document.getElementById(id);
+ const files={"scene":{"url":"/room/scene-33ac71d0bb24.bin","size":2163156,"hash":[51,172,113,208,187,36,239,43,232,212,97,207,15,0,248,73,27,219,225,22,151,205,162,64,242,20,73,174,226,231,115,245],"parts":[["img",0,512262],["letter",512262,561618],["sofa",561618,602864],["sofaWall",602864,915424],["cold",915424,971816],["sticker",971816,1496028],["icon",1496028,1508514],[0,1508514,1534332],[1,1534332,1549400],[2,1549400,1574870],[3,1574870,1605516],[4,1605516,1632084],[5,1632084,1655140],[6,1655140,1686626],[7,1686626,1714164],["crackle",1714164,1910724],["lighting",1910724,1922316],["music",1922316,2163156]]},"lite":{"url":"/room/light-f577d2267a59.bin","size":986982,"hash":[245,119,210,38,122,89,141,45,98,26,111,179,6,67,134,233,59,224,80,173,179,48,177,81,76,155,177,237,109,196,94,149],"parts":[["img",0,203816,2048,2048],["letter",203816,232890,1261,257],["sofa",232890,247256,576,324],["sofaWall",247256,330272,1671,941],["cold",330272,346564,1671,941],["sticker",346564,485496,1402,1122],["icon",485496,489438],[0,489438,495860],[1,495860,499568],[2,499568,505650],[3,505650,512548],[4,512548,519054],[5,519054,524426],[6,524426,531856],[7,531856,537990],["crackle",537990,734550],["lighting",734550,746142],["music",746142,986982]]},"detector":{"script":{"url":"/room/recognize-acc358168bc3.bin","size":81753,"hash":[172,195,88,22,139,195,244,253,171,160,79,222,153,155,49,67,241,241,98,176,246,108,222,21,23,225,72,15,119,73,121,85]},"runtime":{"url":"/room/inference-f1eb42f96ae9.bin","size":3592067,"hash":[241,235,66,249,106,233,30,94,243,78,47,131,63,1,19,115,202,28,64,253,201,212,6,46,194,30,176,123,136,110,165,79]},"task":{"url":"/room/hands-fbc2a30080c3.bin","size":7819105,"hash":[251,194,163,0,128,195,197,87,9,59,93,223,195,52,105,129,50,235,52,16,68,204,238,50,44,207,139,207,54,7,205,225]},"simdScript":{"url":"/room/recognize-fast-15672bd4bb39.bin","size":81756,"hash":[21,103,43,212,187,57,198,71,198,221,20,40,244,31,133,130,195,203,33,83,44,201,110,16,169,250,229,232,229,245,136,31]},"simdRuntime":{"url":"/room/inference-fast-40f49cc2d458.bin","size":3689633,"hash":[64,244,156,194,212,88,236,9,187,67,219,22,14,158,85,244,179,199,144,164,193,209,250,40,15,138,97,121,98,150,207,142]}}}, $=id=>document.getElementById(id);
+ // Capture the pristine shell once. The in-memory scene already carries music and fire.
+ const holder=$('roomCopy'),travel=holder.textContent?JSON.parse(holder.textContent):null;
+ const offline=!!travel,embedded=!!files.lite.inline;
+ holder.textContent='__ROOM_PHOTOS_GO_HERE__';
+ const frame='<!doctype html>\n'+document.documentElement.outerHTML;
+ const point=frame.indexOf(holder.textContent);
+ const before=frame.slice(0,point).replace(/<link rel="apple-touch-icon"[^>]*>/g,'');
+ const after=frame.slice(point+holder.textContent.length);
+ holder.textContent='';
+ let storedArt='',usedLight=false;
  $('earlyRescue').hidden=true;
  let slow,done=false,controller,cheaper=false;
  const progress=n=>{$('progressBar').style.width=Math.max(4,Math.min(100,n*100))+'%'};
@@ -726,7 +816,12 @@ window.SnowWeb=(()=>{
  }
  async function scene(raw){
    let plan=files.scene,bytes;
-   if(files.lite.inline){
+   if(travel?.art){
+     plan=travel.light?files.lite:files.scene;
+     const packed=atob(travel.art);bytes=new Uint8Array(packed.length);
+     for(let i=0;i<packed.length;i++)bytes[i]=packed.charCodeAt(i);
+     storedArt=travel.art;travel.art=''
+   }else if(files.lite.inline){
      plan=files.lite;
      const packed=atob(plan.inline);bytes=new Uint8Array(packed.length);
      for(let i=0;i<packed.length;i++)bytes[i]=packed.charCodeAt(i);
@@ -744,7 +839,20 @@ window.SnowWeb=(()=>{
    $('tryLite').hidden=$('moreHelp').hidden=$('refresh').hidden=true;
    $('loadingStatus').textContent='正在挂上星星…';
    // One transaction for the images required by the first frame. Blob URLs can be reused by the album.
+   usedLight=plan===files.lite;
+   if(offline)raw.photos.forEach(p=>delete p.full);
+   if(!embedded&&!storedArt){
+     // Copy only the actual response, not the camera engine or full gallery.
+     const pieces=[];
+     for(let i=0;i<bytes.length;i+=12288)pieces.push(btoa(String.fromCharCode.apply(null,bytes.subarray(i,i+12288))));
+     storedArt=pieces.join('')
+   }
+   raw.clips={};
    for(const [key,start,end,w,h] of plan.parts){
+     if(key==='crackle'||key==='music'||key==='lighting'){
+       const b=raw.clips[key]=new Blob([bytes.subarray(start,end)],{type:'audio/mpeg'});
+       raw[key]=URL.createObjectURL(b);continue
+     }
      const img=new Blob([bytes.subarray(start,end)],{type:'image/webp'});
      const url=URL.createObjectURL(img);
      if(typeof key==='number'){raw.photos[key].src=url;continue}
@@ -766,47 +874,50 @@ window.SnowWeb=(()=>{
    p.requesting=true;
    Book.picture(p.full).then(im=>{p.image=im;p.original=true},()=>{}).finally(()=>{p.requesting=false})
  }
- async function zipped(file,opts){
-   if(!self.DecompressionStream)throw Error('unsupported');
-   const compressed=await request(file,opts);
-   return new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')))
- }
- async function worker(signal){
-   const response=await zipped(files.hands,{wait:17500,signal});
-   const url=URL.createObjectURL(new Blob([await response.blob()],{type:'application/javascript'}));
-   try{if(signal.aborted)throw Error('cancelled');return new Worker(url)}finally{URL.revokeObjectURL(url)}
- }
- async function exportPage(album){
-   if(album.busy)return;
-   const controls=['choose','reset','export'],say=s=>$('albumTip').textContent=s;
-   album.busy=true;controls.forEach(k=>$(k).disabled=true);
+
+ // Keep successfully verified model bytes in this page for a repeat start.
+ const detectorCache=new Map();
+ async function detector(signal,report){
+   // Tiny function returning i8x16.splat(0). Validate support before selecting a single runtime.
+   const canSIMD=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,8,1,6,0,65,0,253,15,11]));
+   const d=files.detector;
+   const spec={task:d.task,script:canSIMD?d.simdScript:d.script,runtime:canSIMD?d.simdRuntime:d.runtime},entries=Object.entries(spec);
+   const weight=entries.reduce((s,[k,f])=>s+f.size,0),received={};
+   const update=(id,n)=>{received[id]=spec[id].size*n;report(Object.values(received).reduce((s,x)=>s+x,0)/weight)};
+   await Promise.all(entries.map(async([id,file])=>{
+     if(!detectorCache.has(id)){
+       const data=await request(file,{signal,wait:14500,show:x=>update(id,x)});
+       if(signal.aborted)throw Error('cancelled');
+       detectorCache.set(id,data)
+     }
+     update(id,1)
+   }));
+   if(signal.aborted)throw Error('cancelled');
+   const url=URL.createObjectURL(new Blob([detectorCache.get('script')],{type:'application/javascript'}));
    try{
-     const message=()=>say('正在下载离线素材 '+Math.floor(100*(a*files.template.size+b*files.hands.size)/(files.template.size+files.hands.size))+'% · 照片仅在本机合成');
-     let a=0,b=0;message();
-     const page=await (await zipped(files.template,{show:r=>{a=r;message()}})).text();
-     const model=await (await zipped(files.hands,{show:r=>{b=r;message()}})).text();
-     const key='<script id="catalog" type="application/json">',tag='<'+'/script>';
-     const start=page.indexOf(key)+key.length,end=page.indexOf(tag,start);
-     const marker='__OFFLINE_HAND_WORKER_SLOT__',where=page.indexOf(marker);
-     if(where<0||where>=start||end<start)throw Error('template');
-     const original=JSON.parse(page.slice(start,end));
-     album.room.photos.forEach(({src,name,caption,focus,custom},i)=>{
-       if(custom)original.photos[i]={src,name,caption,focus,custom:true}
-     });
-     const json=JSON.stringify(original).replace(/</g,'\\u003c');
-     const blob=new Blob([page.slice(0,where),model,page.slice(where+marker.length,start),json,page.slice(end)],{type:'text/html;charset=utf-8'});
-     const url=URL.createObjectURL(blob),link=document.createElement('a');
-     link.download='圣诞书房·我的相册.html';link.href=url;
-     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),70000);
-     say('离线网页已生成，包含你的照片，请谨慎分享。未能下载时，请用系统浏览器打开书房。')
-   }catch(_){say('没能保存，照片仍在这里。请检查网络，或使用新版系统浏览器再试。')}
-   finally{album.busy=false;controls.forEach(k=>$(k).disabled=false)}
+     const worker=new Worker(url);
+     worker.begin=()=>{
+       const program=detectorCache.get('runtime').slice(),task=detectorCache.get('task').slice();
+       worker.postMessage({program,task},[program.buffer,task.buffer])
+     };
+     return worker
+   }finally{URL.revokeObjectURL(url)}
+ }
+ function copyURL(photos){
+   if(point<0||!embedded&&!storedArt)throw Error('no shell');
+   const saved={};
+   photos.forEach((p,i)=>{if(p.custom)saved[i]=p.src});
+   const payload={saved,light:usedLight,art:embedded?'':storedArt};
+   const safe=JSON.stringify(payload).replace(/</g,'\\u003c');
+   return URL.createObjectURL(new Blob([before,safe,after],{type:'text/html;charset=utf-8'}))
  }
  function guide(){
-   if(!self.isSecureContext||!navigator.mediaDevices?.getUserMedia||!self.Worker||!self.createImageBitmap||!self.OffscreenCanvas||!self.DecompressionStream||!self.WebAssembly){
-     $('enable').hidden=true;
-     $('notice').textContent='这个浏览器暂时无法识别手势。可以用手指转树、轻点照片，或用系统浏览器打开 meowllm.com。'
-   }else $('enable').hidden=false
+   const reason=offline?'当前是离线副本，可以触屏游玩。使用相机手势请打开 meowllm.com。':
+      !self.isSecureContext?'请用 https://meowllm.com/ 打开，再允许使用相机。':
+      !navigator.mediaDevices?.getUserMedia?'当前浏览器未提供相机。请用手机 Chrome 或 Safari 直接打开 meowllm.com。':
+      !self.Worker||!self.WebAssembly?'浏览器暂不支持本机手势识别。请更新浏览器后重试。':'';
+   $('enable').hidden=!!reason;
+   if(reason)$('notice').textContent=reason
  }
  function controls(){
    // An in-app webview without native dialogs still supports the common controls.
@@ -833,8 +944,7 @@ window.SnowWeb=(()=>{
    $('splash').setAttribute('aria-hidden','true');
    setTimeout(()=>{$('splash').hidden=true},650)
  }
- const sound=async file=>{const a=await request(file);return a.buffer};
- return {scene,image,high,worker,exportPage,guide,controls,ready,sound,fail:()=>{clearTimeout(slow);recover(true)}}
+ return {scene,image,high,detector,copyURL,offline,saved:travel?.saved,guide,controls,ready,fail:()=>{clearTimeout(slow);recover(true)}}
 })();
 
 /* Coordinate system shared by the room's geometry, particles and hit targets. */
@@ -2928,162 +3038,324 @@ Object.assign(K,{PlayLayers,TreeChannel,VertexChannel});
       return {...r,pose:this.pose,changed:before!==this.pose,x:this.x,y:this.y};
     }
   }
-  function createWorker(signal){return SnowWeb.worker(signal)}
-  root.SnowHand={classify,Gesture,createWorker};
+  root.SnowHand={classify,Gesture};
 })(typeof window==='undefined'?module.exports:window);
 
-/* Only "开启摄像头" requests a user video stream. Track and model lifetime stay together. */
+/* Mobile camera lifecycle. Ask for video inside the click handler, never from a
+   deferred model callback. The camera is always stoppable, even while downloading. */
 ;(function(K){
  'use strict';
- class HandSession {
-   constructor(callbacks){this.cb=callbacks;this.rec=null;this.on=false;this.tracker=new SnowHand.Gesture()}
+ const $=id=>document.getElementById(id);
+ const messages={
+   NotAllowedError:'没有相机权限。请在 Chrome 的网站设置和手机系统设置里允许相机，再试一次。',
+   SecurityError:'当前网页无权使用相机。请用手机浏览器直接打开 https://meowllm.com/。',
+   NotReadableError:'相机正被占用或暂时不可用，请关闭其他拍摄应用再试。',
+   NotFoundError:'没有发现可用的摄像头。可以继续用手指拖动圣诞树。',
+   OverconstrainedError:'没有合适的相机。可以切换至手机自带浏览器再试。',
+   cameraWait:'还没收到相机许可。请检查手机系统和 Chrome 的相机设置，允许后重试。',
+   noVideo:'没有收到相机画面，请关闭占用相机的应用，再开启手势。',
+   stopped:'摄像头已经停止。点「开启摄像头」可以重试。',
+   model:'相机可以使用，但手势素材未加载成功。请检查网络后重试，或继续用触屏。',
+   startup:'相机可以使用，但当前浏览器无法运行手势识别。请更新 Chrome 或继续用触屏。',
+   frame:'读取相机画面失败，已关闭相机。请重试或使用触屏。',
+   api:'浏览器没有提供相机权限入口。请用系统浏览器打开 meowllm.com。'
+ };
+ class HandSession{
+   constructor(cb){this.cb=cb;this.rec=null;this.on=false;this.tracker=new SnowHand.Gesture()}
    stop(){
-      const r=this.rec;this.rec=null;
-      if(r){r.controller?.abort();clearTimeout(r.loop);clearTimeout(r.timer);
-        if(r.stream)r.stream.getTracks().forEach(k=>k.stop());
-        if(r.video){r.video.pause();r.video.srcObject=null}
-        if(r.worker)r.worker.terminate()
-      }
-      this.tracker.reset();this.on=false;this.cb.stop()
+     const r=this.rec;this.rec=null;
+     if(r){
+       r.cancel.abort();
+       for(const key of ['timer','loop','stall','hint'])clearTimeout(r[key]);
+       r.stream?.getTracks().forEach(k=>k.stop());
+       if(r.video){r.video.pause();r.video.srcObject=null;r.video.remove()}
+       if(r.worker)r.worker.terminate()
+     }
+     $('cameraCheck').hidden=$('cameraView').hidden=true;
+     $('camProgress').hidden=true;$('cameraRetry').hidden=true;
+     $('guide').classList.remove('starting');
+     this.tracker.reset();this.on=false;this.cb.stop()
    }
-   async start(){
+   start(){
      if(this.rec)return;
-     const r=this.rec={};const active=()=>this.rec===r;
+     const r=this.rec={cancel:new AbortController()};
+     const active=()=>this.rec===r;
      const fail=why=>{
-        if(!active())return;
-        this.stop();
-        const msg=why==='NotAllowedError'||why==='SecurityError'?'未获得摄像头权限。可允许后重试，或改用鼠标和触屏。':
-        why==='NotFoundError'||why==='DevicesNotFoundError'?'没有找到摄像头，连接后可以再试。':
-        why==='NotReadableError'||why==='AbortError'?'摄像头可能被其他应用占用，请稍后再试。':
-        '暂时无法识别手势。点「继续用鼠标或触屏」也能玩，或复制网址到系统浏览器重试。';
-        this.cb.error(msg)
+       if(!active())return;
+       this.stop();this.cb.error(messages[why]||messages.noVideo)
      };
-     if(!self.DecompressionStream||!self.OffscreenCanvas||!self.WebAssembly||!navigator.mediaDevices?.getUserMedia||!self.isSecureContext||!self.Worker||!self.createImageBitmap)return fail('api');
-     this.cb.status('正在加载手势识别，关闭此窗口可取消…');
-     try{
-       r.controller=new AbortController();
-       const worker=r.worker=await SnowHand.createWorker(r.controller.signal);
-       if(!active()){worker.terminate();return}
-       const camera=async()=>{
-         if(!active())return;
-         clearTimeout(r.timer);
-         this.cb.status('请在浏览器中允许使用摄像头。');
-         try{
-           const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}},audio:false});
-           if(!active()){stream.getTracks().forEach(k=>k.stop());return}
-           r.stream=stream;
-           stream.getVideoTracks().forEach(k=>k.addEventListener('ended',()=>fail('NotReadableError'),{once:true}));
-           const video=r.video=document.createElement('video');
-           video.autoplay=true;video.playsInline=true;video.muted=true;video.srcObject=stream;
-           await video.play();if(!active())return;
-           this.on=true;this.tracker.reset();this.cb.open();
-           let last=-1;
-           const tick=async()=>{
+     if(!navigator.mediaDevices?.getUserMedia||!self.isSecureContext)return fail('api');
+     const video=r.video=document.createElement('video');
+     video.muted=true;video.defaultMuted=true;video.playsInline=true;video.autoplay=true;
+     video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+     video.setAttribute('aria-label','本机镜像预览');
+     $('cameraCheck').append(video);$('cameraCheck').hidden=false;
+     $('guide').classList.add('starting');$('guide').scrollTop=0;
+     this.cb.status('请在浏览器弹窗里允许使用摄像头。');
+     const grant=async()=>{
+       try{
+         // The only request for hardware access. The microphone never participates.
+         const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:20,max:30}},audio:false});
+         if(!active()){stream.getTracks().forEach(k=>k.stop());return}
+         r.stream=stream;clearTimeout(r.timer);
+         stream.getVideoTracks().forEach(k=>k.addEventListener('ended',()=>fail('stopped'),{once:true}));
+         if(!stream.getVideoTracks().some(k=>k.readyState==='live'))return fail('noVideo');
+         video.srcObject=stream;
+         this.cb.status('相机已授权，正在打开前置画面…');
+         r.timer=setTimeout(()=>fail('noVideo'),18000);
+         const attempt=async()=>{
+           if(!active()||r.loaded)return;
+           try{await video.play();if(!active())return}
+           catch(_){
              if(!active())return;
-             if(!r.busy&&video.readyState>=2&&last!==video.currentTime){
-               r.busy=true;last=video.currentTime;
-               try{
-                 const frame=await createImageBitmap(video);
-                 if(!active()){frame.close();return}
-                 worker.postMessage({frame,time:performance.now()},[frame])
-               }catch(e){fail(e.name);return}
-             }
-             if(active())r.loop=setTimeout(tick,43)
-           };tick()
-         }catch(e){fail(e.name)}
-       };
-       r.timer=setTimeout(()=>fail('timeout'),35000);
+             $('cameraRetry').hidden=false;
+             this.cb.status('相机已授权，点「显示预览」播放本机画面。');return
+           }
+           if(r.loaded)return;r.loaded=true;
+           $('cameraRetry').hidden=true;clearTimeout(r.timer);
+           this.load(r,active,fail)
+         };
+         $('cameraRetry').onclick=attempt;
+         attempt()
+       }catch(e){fail(e.name)}
+     };
+     r.timer=setTimeout(()=>fail('cameraWait'),38000);
+     grant()
+   }
+   async load(r,active,fail){
+     const meter=$('camProgress');meter.hidden=false;meter.value=0;
+     this.cb.status('相机已开，正在准备手势识别…');
+     r.timer=setTimeout(()=>fail('model'),65000);
+     try{
+       let last=-1;
+       const worker=await SnowWeb.detector(r.cancel.signal,fraction=>{
+         if(!active())return;
+         const n=Math.min(99,Math.round(fraction*100));if(n===last)return;
+         meter.value=n;last=n;this.cb.status('相机已开 · 正在加载手势 '+n+'%')
+       });
+       if(!active()){worker.terminate();return}
+       r.worker=worker;clearTimeout(r.timer);meter.value=100;
+       this.cb.status('相机已开 · 正在初始化识别…');
+       r.timer=setTimeout(()=>fail('startup'),15000);
        worker.onmessage=event=>{
-          if(!active())return;
-          const d=event.data;
-          if(d.kind==='ready')camera();
-          else if(d.kind==='result'){r.busy=false;this.cb.result(this.tracker.push(d.points,d.aspect,d.time),this.tracker.raw)}
-          else if(d.kind==='error')fail('model')
+         if(!active())return;
+         const d=event.data;
+         if(d.kind==='ready'){
+           clearTimeout(r.timer);
+           $('cameraView').append(r.video);$('cameraCheck').hidden=true;$('cameraView').hidden=false;
+           this.on=true;this.tracker.reset();this.cb.open();
+           if(r.video.paused)r.video.play().catch(()=>fail('noVideo'));
+           this.pump(r,active,fail)
+         }else if(d.kind==='result'){
+           r.busy=false;clearTimeout(r.stall);
+           this.cb.result(this.tracker.push(d.points,d.aspect,d.time),this.tracker.raw)
+         }else if(d.kind==='error')fail('startup')
        };
-       worker.onerror=()=>fail('worker')
-     }catch(e){fail(e.name)}
+       worker.onerror=()=>fail('startup');
+       worker.onmessageerror=()=>fail('startup');
+       worker.begin()
+     }catch(_){fail('model')}
+   }
+   pump(r,active,fail){
+     const video=r.video,canvas=document.createElement('canvas'),g=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+     let last=-1,fresh=performance.now();
+     const tick=()=>{
+       if(!active())return;
+       try{
+         const w=video.videoWidth,h=video.videoHeight;
+         if(!r.busy&&w&&h&&video.readyState>=2&&video.currentTime!==last){
+           fresh=performance.now();last=video.currentTime;
+           const k=Math.min(1,480/Math.max(w,h));
+           const width=Math.max(1,Math.round(w*k)),height=Math.max(1,Math.round(h*k));
+           if(width!==canvas.width||height!==canvas.height){canvas.width=width;canvas.height=height}
+           g.drawImage(video,0,0,width,height);
+           const pixels=g.getImageData(0,0,width,height).data;r.busy=true;
+           r.stall=setTimeout(()=>fail('frame'),6800);
+           r.worker.postMessage({frame:{width,height,pixels},time:fresh},[pixels.buffer])
+         }else if(!r.busy&&performance.now()-fresh>6200)return fail('noVideo')
+       }catch(_){fail('frame');return}
+       r.loop=setTimeout(tick,55)
+     };
+     tick()
    }
  }
  K.HandSession=HandSession
 })(globalThis.Book);
 
 
-/* The room has two independent buses. Decode packaged local tracks after a user gesture. */
+/* Start HTML media in the user's tap. Every clip is an in-memory MP3, even in
+   the exported page. The audio context handles little bells and decoder fallback. */
 ;(function(K){
 'use strict';
-
-class AudioRoom{
+const $=id=>document.getElementById(id);
+class AudioRoom {
  constructor(pack,report){
    this.pack=pack;this.report=report;this.fire=false;this.crackle=true;this.music=false;
-   this.muted=false;this.ff=.67;this.mm=.35;this.ctx=null;this.buffers={};this.loading={};this.tracks={};this.lastSfx=-100;
+   this.muted=false;this.ff=.76;this.mm=.5;this.ctx=null;this.lastSfx=-100;
+   this.hidden=document.hidden;this.buffers={};this.tracks={};this.slots={};this.failures=new Set();
+   for(const name of ['music','crackle','lighting']){
+     const audio=document.createElement('audio');
+     audio.preload='auto';audio.loop=name!=='lighting';audio.setAttribute('playsinline','');
+     audio.disableRemotePlayback=true;audio.setAttribute('aria-hidden','true');
+     audio.src=pack[name];document.getElementById('soundRack').appendChild(audio);
+     const slot=this.slots[name]={audio,token:0,state:'idle',name};
+     audio.addEventListener('ended',()=>{if(name==='lighting')this.stop(slot)});
+     audio.addEventListener('playing',()=>{
+       if(!this.wants(name)||slot.state==='decoding'||slot.source){audio.pause();return}
+       if(slot.state==='starting'||slot.state==='native')this.ok(slot,'native')
+     });
+     audio.addEventListener('error',()=>{
+       if(slot.state==='starting'||slot.state==='native')this.fallback(slot,slot.token)
+     })
+   }
+   $('retrySound').onclick=()=>{
+     this.muted=false;this.hidden=false;this.init();
+     for(const name of ['music','crackle'])if(this.wants(name)){this.stop(this.slots[name]);this.play(name)}
+     this.update()
+   };
  }
  init(){
    try{
-    if(!this.ctx){
-      const AC=window.AudioContext||window.webkitAudioContext;
-      const c=this.ctx=new AC({latencyHint:'interactive'});
-      const master=this.master=c.createGain();master.gain.value=this.muted?0:.92;master.connect(c.destination);
-      for(const key of ['crackle','music','sfx']){
-        const group=this[key+'Bus']=c.createGain();group.gain.value=0;group.connect(master)
-      }
-      this.update()
-    }
-    if(this.ctx.state!=='running'&&!document.hidden)this.ctx.resume().catch(()=>this.report('点一下声音按钮，允许播放声音'));
-    return true;
-   }catch(e){this.report('浏览器没有开启音频，可以继续看画面');return false}
+     if(navigator.audioSession?.type==='auto')navigator.audioSession.type='playback'
+   }catch(_){}
+   try{
+     if(!this.ctx||this.ctx.state==='closed'){
+       const AC=window.AudioContext||window.webkitAudioContext;
+       if(!AC)return false;
+       const c=this.ctx=new AC();
+       const master=this.master=c.createGain();master.connect(c.destination);
+       for(const key of ['crackle','music','sfx']){
+         const g=this[key+'Bus']=c.createGain();g.connect(master)
+       }
+     }
+     if(!this.hidden&&this.ctx.state!=='running')this.ctx.resume().catch(()=>{});
+     this.gains();return true
+   }catch(_){return false}
  }
- load(name){
-   if(!this.loading[name]){
-     this.loading[name]=SnowWeb.sound(this.pack[name]).then(data=>this.ctx.decodeAudioData(data)).then(buf=>{this.buffers[name]=buf;return buf})
-       .catch(()=>{delete this.loading[name];this.report(name==='music'?'音乐暂时没能播放，请再次点开音乐':'暂时听不到柴火声，请再次点燃壁炉');return null})
-   }return this.loading[name]
+ wants(n){
+   if(this.hidden||this.muted)return false;
+   return n==='music'?this.music&&this.mm>0:this.fire&&this.crackle&&this.ff>0
  }
- async ensure(name){
-   if(!this.init())return;
-   const buffer=await this.load(name);
-   if(!buffer||this.tracks[name])return;
-   const c=this.ctx,imp=c.createBufferSource();imp.buffer=buffer;imp.loop=true;imp.connect(this[name+'Bus']);
-   if(name==='crackle')imp.loopEnd=Math.min(buffer.duration,this.pack.hearth.duration);
-   const origin=c.currentTime;
-   this.tracks[name]={imp,origin};imp.start(origin);
-   this.update()
- }
- async strike(){
-   if(this.muted||!this.crackle||this.ff<.003||!this.init())return;
-   const b=await this.load('lighting');if(!b||!this.fire)return;
-   const a=this.ctx.createBufferSource();a.buffer=b;a.connect(this.crackleBus);a.start();
-   a.onended=()=>a.disconnect()
- }
- getTime(t){
-   const e=this.tracks.crackle;if(e&&this.ctx?.state==='running')return (this.ctx.currentTime-e.origin)%this.pack.hearth.duration;
-   return t
+ gains(){
+   if(!this.ctx||!this.master)return;
+   const t=this.ctx.currentTime;
+   const fade=(bus,x)=>{if(bus){bus.gain.cancelScheduledValues(t);bus.gain.setTargetAtTime(x,t,.02)}};
+   fade(this.master,this.muted||this.hidden?0:.95);
+   fade(this.crackleBus,this.fire&&this.crackle?this.ff:0);
+   fade(this.musicBus,this.music?this.mm:0);
+   fade(this.sfxBus,this.music?this.mm*.66:0)
  }
  update(){
-   if(!this.ctx)return;
-   const t=this.ctx.currentTime;
-   const fade=(b,x,length)=>{b.gain.cancelScheduledValues(t);b.gain.setTargetAtTime(x,t,length)};
-   fade(this.master,this.muted?0:.92,.025);
-   fade(this.crackleBus,this.fire&&this.crackle?this.ff*.96:0,this.fire?.081:.155);
-   fade(this.musicBus,this.music?this.mm*.78:0,.107);
-   fade(this.sfxBus,this.music?this.mm*.72:0,.063)
+   this.gains();
+   for(const slot of Object.values(this.slots)){
+     try{slot.audio.volume=slot.name==='music'?this.mm:this.ff}catch(_){}
+     if(!this.wants(slot.name)&&slot.state!=='idle')this.stop(slot)
+   }
+   this.status()
+ }
+ status(){
+   const active=['music','crackle'].filter(n=>this.wants(n));
+   const failed=active.some(n=>this.failures.has(n));
+   const loading=active.some(n=>['starting','decoding'].includes(this.slots[n].state));
+   const labels=active.filter(n=>this.tracks[n]).map(n=>n==='music'?'圣诞旋律':'柴火声');
+   const label=failed?'声音未能启动，点下方按钮重试。':loading?'正在打开声音…':labels.length?'正在播放'+labels.join('和')+'。':'';
+   $('soundState').textContent=label;
+   $('soundState').hidden=!label;$('retrySound').hidden=!failed;
+   $('mixAudio').classList.toggle('soundIssue',failed);
+   for(const n of ['music','crackle']){
+     const button=$(n==='music'?'music':'fire');
+     button.classList.toggle('soundIssue',this.failures.has(n)&&this.wants(n));
+   }
+ }
+ ok(slot,path){
+   slot.state=path;
+   this.failures.delete(slot.name);this.tracks[slot.name]=slot;
+   this.status()
+ }
+ stop(slot){
+   ++slot.token;clearTimeout(slot.timer);slot.state='idle';
+   if(!slot.audio.paused)slot.audio.pause();
+   if(slot.source){
+     try{slot.source.stop();slot.source.disconnect()}catch(_){}
+     slot.source=null
+   }
+   delete this.tracks[slot.name];this.failures.delete(slot.name)
+ }
+ play(name){
+   if(!this.wants(name))return;
+   const slot=this.slots[name];
+   if(slot.state==='failed')this.stop(slot);
+   if(slot.state!=='idle')return;
+   this.init();const {audio}=slot,ticket=++slot.token;
+   slot.state='starting';
+   const before=audio.currentTime;
+   try{
+     if(name==='lighting')audio.currentTime=0;
+     audio.volume=name==='music'?this.mm:this.ff;
+   }catch(_){}
+   try{
+     const promise=audio.play();
+     if(promise)promise.then(()=>{
+       if(slot.token===ticket&&slot.state==='starting'&&!audio.paused)this.ok(slot,'native')
+     },()=>this.fallback(slot,ticket))
+   }catch(_){this.fallback(slot,ticket)}
+   if(name!=='lighting'&&slot.state!=='decoding'){
+     clearTimeout(slot.timer);
+     slot.timer=setTimeout(()=>{
+       if(slot.token===ticket&&this.wants(name)&&!slot.source&&
+         (audio.paused||Math.abs(audio.currentTime-before)<.08))this.fallback(slot,ticket)
+     },2100)
+   }
+   this.status()
+ }
+ async fallback(slot,ticket){
+   const name=slot.name;
+   if(ticket!==slot.token||!this.wants(name)||slot.state==='decoding'||slot.source)return;
+   slot.state='decoding';slot.audio.pause();clearTimeout(slot.timer);
+   delete this.tracks[name];this.status();
+   try{
+     if(!this.init())throw Error('no-context');
+     const c=this.ctx;
+     const decode=async()=>{
+       if(!this.buffers[name]){
+         const b=await this.pack.clips[name].arrayBuffer();
+         this.buffers[name]=await new Promise((ok,fail)=>c.decodeAudioData(b,ok,fail))
+       }
+       if(c.state!=='running')await c.resume();
+       return this.buffers[name]
+     };
+     const buffer=await Promise.race([decode(),new Promise((_,reject)=>{slot.timer=setTimeout(()=>reject(Error('timeout')),2700)})]);
+     if(slot.token!==ticket||!this.wants(name))return;
+     clearTimeout(slot.timer);
+     if(c.state!=='running')throw Error('suspended');
+     const source=c.createBufferSource();source.buffer=buffer;source.loop=name!=='lighting';
+     source.connect(this[name==='music'?'musicBus':'crackleBus']);
+     if(name==='lighting')source.onended=()=>{if(slot.token===ticket)this.stop(slot)};
+     slot.origin=c.currentTime;source.start();slot.source=source;this.ok(slot,'context')
+   }catch(_){
+     if(slot.token!==ticket||!this.wants(name))return;
+     clearTimeout(slot.timer);slot.state='failed';
+     if(name!=='lighting'){
+       this.failures.add(name);this.status();this.report('声音没有启动，点声音设置重试。',3600)
+     }
+   }
+ }
+ getTime(t){
+   const e=this.tracks.crackle;
+   return e?(e.source?this.ctx.currentTime-e.origin:e.audio.currentTime)%this.pack.hearth.duration:t
  }
  setFire(on,light=true){
    const old=this.fire;this.fire=on;
-   if(on&&!this.muted&&this.crackle){this.ensure('crackle');if(!old&&light)this.strike()}
+   if(on&&this.wants('crackle')){this.play('crackle');if(!old&&light)this.play('lighting')}
    this.update()
  }
- setCrackle(on){
-   this.crackle=on;if(on&&this.fire&&!this.muted)this.ensure('crackle');this.update()
- }
- setMusic(on){this.music=on;if(on&&!this.muted)this.ensure('music');this.update()}
- silence(on){
-   this.muted=on;
-   if(!on){if(this.music)this.ensure('music');if(this.fire&&this.crackle)this.ensure('crackle')}
-   this.update()
- }
+ setCrackle(on){this.crackle=on;if(on)this.play('crackle');this.update()}
+ setMusic(on){this.music=on;if(on)this.play('music');this.update()}
+ silence(on){this.muted=on;if(!on){this.play('music');this.play('crackle')}this.update()}
  visibility(hidden){
-   const c=this.ctx;if(!c)return;
-   if(hidden)c.suspend().catch(()=>{});else if(this.music||this.fire)c.resume().catch(()=>{})
+   this.hidden=hidden;
+   if(hidden){this.update();if(this.ctx)this.ctx.suspend().catch(()=>{})}
+   else{this.play('music');this.play('crackle');this.update()}
  }
  chime(sequence,gap=.091){
    const c=this.ctx;if(!this.music||this.muted||!c||c.state!=='running')return;
@@ -3112,53 +3384,339 @@ K.AudioRoom=AudioRoom
    else await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
    return im
  }
+ // Only resized image data is retained, with one record per ornament. Original
+ // filenames, GPS metadata and camera frames never enter the collection.
+ const key='kou.christmas.album.v1',timeout=3600;
+ const valid=s=>typeof s==='string'&&s.length<8000000&&/^data:image\/(?:webp|png|jpeg);base64,/.test(s);
+ const asData=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+ const order=i=>positions.indexOf(i)+1;
+ const photo=(i,src,image)=>({src,image,custom:true,focus:[.5,.44],name:'圣诞留影 '+String(order(i)).padStart(2,'0'),caption:'愿这一刻，年年都记得。'});
+ const waitFor=(start,ms=timeout)=>new Promise((resolve,reject)=>{
+    let closed=false;
+    const ok=v=>{if(closed)return;closed=true;clearTimeout(timer);resolve(v)};
+    const no=()=>{if(closed)return;closed=true;clearTimeout(timer);reject(Error('device storage'))};
+    const timer=setTimeout(no,ms);
+    try{start(ok,no,()=>closed)}catch(_){no()}
+ });
+ class AlbumStorage{
+   constructor(){this.mode='session';this.db=null}
+   async open(){
+     if(SnowWeb.offline){this.mode='copy';return}
+     try{
+       this.db=await waitFor((ok,no,closed)=>{
+         const req=indexedDB.open(key,1);
+         req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('photos'))req.result.createObjectStore('photos')};
+         req.onerror=req.onblocked=no;
+         req.onsuccess=()=>{if(closed()){req.result.close();return}ok(req.result)}
+       },1800);
+       this.db.onversionchange=()=>{this.db.close();this.db=null;this.mode='session'};
+       this.mode='db';
+       // Carry the fallback album forward if storage permission changes.
+       try{
+         const local=localStorage.getItem(key);
+         if(local){
+           const state=JSON.parse(local),primary=await this.read();
+           const pending=positions.filter(i=>valid(state[i])&&!primary[i]).map(i=>[i,state[i]]);
+           if(pending.length)await this.change(pending);
+           if(localStorage.getItem(key)===local)localStorage.removeItem(key)
+         }
+       }catch(_){}
+       return
+     }catch(_){}
+     try{
+       localStorage.setItem(key+'.check','1');localStorage.removeItem(key+'.check');this.mode='local'
+     }catch(_){}
+   }
+   async read(){
+     if(this.mode==='copy')return SnowWeb.saved||{};
+     if(this.mode==='local')return JSON.parse(localStorage.getItem(key)||'{}')||{};
+     if(this.mode!=='db')return {};
+     return waitFor((ok,no)=>{
+       const tx=this.db.transaction('photos','readonly'),out={};
+       tx.oncomplete=()=>ok(out);tx.onabort=tx.onerror=no;
+       const store=tx.objectStore('photos');
+       positions.forEach(i=>{const r=store.get(i);r.onsuccess=()=>{if(valid(r.result))out[i]=r.result}})
+     })
+   }
+   async change(updates,clear=false){
+     if(this.mode==='local'){
+       const state=clear?{}:await this.read();
+       for(const [i,src] of updates)if(src)state[i]=src;else delete state[i];
+       if(Object.keys(state).length)localStorage.setItem(key,JSON.stringify(state));else localStorage.removeItem(key);
+       return true
+     }
+     if(this.mode!=='db')return false;
+     return waitFor((ok,no)=>{
+       const tx=this.db.transaction('photos','readwrite'),store=tx.objectStore('photos');
+       tx.oncomplete=()=>ok(true);tx.onabort=tx.onerror=no;
+       if(clear)store.clear();
+       for(const [i,src] of updates)if(src)store.put(src,i);else store.delete(i)
+     })
+   }
+ }
+ async function resized(file){
+   if(!file||!file.size||file.type&&(!file.type.startsWith('image/')||/svg/i.test(file.type)))throw Error('not photo');
+   const url=URL.createObjectURL(file);
+   let canvas;
+   try{
+     const im=await picture(url),w=im.naturalWidth,h=im.naturalHeight;
+     if(!w||!h)throw Error('bad image');
+     const scale=Math.min(1,1520/Math.max(w,h));
+     canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+     const g=canvas.getContext('2d',{alpha:false});
+     g.fillStyle='#f1e5d8';g.fillRect(0,0,canvas.width,canvas.height);
+     g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,canvas.width,canvas.height);
+     const pack=(format,quality)=>new Promise((ok,no)=>canvas.toBlob(b=>b?ok(b):no(Error('encode')),format,quality));
+     let b=await pack('image/webp',.9);
+     if(b.type!=='image/webp'||b.size>950000)b=await pack('image/jpeg',.88);
+     return await asData(b)
+   }finally{if(canvas)canvas.width=canvas.height=1;URL.revokeObjectURL(url)}
+ }
  class Album{
    constructor(room,doc,openPhoto,catalog){
-     this.catalog=catalog;
-     this.room=room;this.doc=doc;this.openPhoto=openPhoto;this.initial=room.photos.slice();this.changed=false;
-     $('choose').onclick=()=>$('picker').click();
-     $('picker').onchange=e=>this.import([...e.target.files]);
-     $('reset').onclick=()=>{this.changed=false;room.photos=this.initial.slice();this.show();$('albumTip').textContent='已经恢复本页初始照片。'};
-     $('export').onclick=()=>this.export()
+     this.room=room;this.openPhoto=openPhoto;this.initial=room.photos.slice();
+     this.store=new AlbumStorage();this.focus=0;this.manual=false;this.busy=false;this.unsaved=false;
+     this.generation=0;this.lastMessage='';this.url=null;
+     $('choose').onclick=()=>{
+       if(this.busy)return;
+       const slots=this.targets();
+       if(!slots.length){this.say('八张都已换好。点一张照片，指定要替换的位置。');return}
+       this.selected=slots;$('picker').value='';$('picker').click()
+     };
+     $('picker').onchange=e=>this.import(Array.from(e.target.files));
+     $('seePhoto').onclick=()=>this.view(this.focus);
+     $('restoreOne').onclick=()=>this.confirm(false);
+     $('reset').onclick=()=>this.confirm(true);
+     $('keepAlbum').onclick=()=>this.cancel();
+     $('clearAlbum').onclick=()=>this.pendingCopy?this.applyCopy():this.clear();
+     $('export').onclick=e=>this.download(e);
+     $('recoverPhotos').onclick=()=>{if(!this.busy){$('backupFile').value='';$('backupFile').click()}};
+     $('backupFile').onchange=e=>this.inspectCopy(e.target.files[0]);
+     $('album').addEventListener('close',()=>{this.cancel();this.manual=false;this.focus=this.firstFree()});
+     if(!SnowWeb.offline){
+       window.addEventListener('pageshow',e=>{if(e.persisted)this.refresh()});
+       document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.refresh()});
+       try{
+         this.channel=new BroadcastChannel(key);
+         this.channel.onmessage=()=>this.refresh()
+       }catch(_){}
+     }
    }
-   show(){
+   async restore(){
+     await this.store.open();
+     await this.refresh(true);
+     this.focus=this.firstFree()
+   }
+   async refresh(initial=false){
+     if(this.busy||this.unsaved)return;
+     const n=++this.generation;
+     try{
+       const stored=await this.store.read();
+       const next=this.initial.slice();
+       for(const i of positions){
+         const s=stored[i];
+         if(!valid(s))continue;
+         if(this.room.photos[i].src===s)next[i]=this.room.photos[i];
+         else try{next[i]=photo(i,s,await picture(s))}catch(_){}
+       }
+       if(n!==this.generation||this.busy)return;
+       if(next.some((p,i)=>p!==this.room.photos[i])){
+         this.room.photos=next;this.invalidate();
+         if(!this.manual)this.focus=this.firstFree();
+         if(!initial&&$('album').open)this.show()
+       }
+     }catch(_){this.say('未能读取本机相册。本次换图后请留意保存状态。')}
+   }
+   firstFree(){
+     const j=positions.findIndex(i=>!this.room.photos[i].custom);
+     return j<0?-1:j
+   }
+   targets(){
+     if(this.focus<0)return [];
+     const result=[];
+     for(let t=0;t<8;t++){
+       const id=positions[(this.focus+t)%8];
+       if(!this.room.photos[id].custom||!t&&this.manual)result.push(id)
+     }
+     return result
+   }
+   say(s){this.lastMessage=s;$('albumTip').textContent=s}
+   view(j){if(j<0||this.busy)return;$('album').close();this.openPhoto(positions[j])}
+   choose(j){
+     if(this.busy)return;
+     if(this.manual&&this.focus===j){this.view(j);return}
+     this.focus=j;this.manual=true;
+     this.cancel();this.draw();
+     this.say('再点一次这张照片可看大图。多选时会跳过其他已换照片。');
+     $('grid').children[j]?.focus({preventScroll:true})
+   }
+   draw(){
      const grid=$('grid');grid.textContent='';
+     const total=this.room.photos.filter(p=>p.custom).length;
      positions.forEach((id,j)=>{
        const p=this.room.photos[id],b=document.createElement('button'),im=document.createElement('img');
        im.src=p.src;im.alt='';im.style.objectPosition=(p.focus[0]*100)+'% '+(p.focus[1]*100)+'%';
-       b.type='button';b.textContent=p.name;b.prepend(im);
-       if(j<3){const s=document.createElement('b');s.textContent='✦';s.setAttribute('aria-hidden','true');b.append(s)}
-       b.setAttribute('aria-label',p.name+(j<3?'，正面首组':''));b.onclick=()=>{$('album').close();this.openPhoto(id)};grid.append(b)
+       b.type='button';b.disabled=this.busy;
+       b.appendChild(im);
+       const tag=document.createElement('span');tag.textContent=p.custom?'我的照片 '+(j+1):p.name;b.appendChild(tag);
+       const badge=document.createElement('b');badge.textContent=String(j+1);badge.setAttribute('aria-hidden','true');b.appendChild(badge);
+       b.setAttribute('aria-pressed',String(j===this.focus));b.setAttribute('aria-label','第 '+(j+1)+' 格，'+p.name);
+       b.onclick=()=>this.choose(j);grid.appendChild(b)
      });
-     $('reset').hidden=$('export').hidden=!this.changed;
-     $('albumTip').textContent=this.changed?'保存的网页会包含当前八张照片，分享前请先确认。':'八枚相坠随树旋转。可选 1 至 8 张照片，从标星的三枚开始替换。'
+     const current=this.focus>=0?this.room.photos[positions[this.focus]]:null;
+     $('selectedSlot').textContent=this.focus<0?'已换满 8 张 · 点选要替换的位置':(this.manual?'已选第 ':'下一张放在第 ')+(this.focus+1)+' 格';
+     $('chooseLabel').textContent=this.focus<0?'请先选择位置':this.manual?'替换第 '+(this.focus+1)+' 格':'换入自己的照片';
+     $('choose').disabled=this.busy||this.focus<0;
+     $('seePhoto').disabled=this.busy||this.focus<0;
+     $('seePhoto').hidden=this.focus<0;
+     $('restoreOne').hidden=!current?.custom;
+     $('restoreOne').textContent='还原第 '+(this.focus+1)+' 格';
+     $('reset').hidden=$('export').hidden=!total;
+     $('countPhotos').textContent=total+' / 8';
+     $('savedNote').textContent=SnowWeb.offline?'离线副本 · 修改后请重新下载，图片只在本机处理。':this.unsaved||this.store.mode==='session'?'保存受限 · 照片仅在当前页面，请下载副本备份。':total?'已存于此浏览器 · 照片不会上传，分享网址仍是原图。':'仅保存在此浏览器，不上传。清除网站数据会删除照片。';
+     $('savedNote').classList.toggle('limited',this.unsaved||this.store.mode==='session');
+     for(const id of ['recoverPhotos','reset','restoreOne','clearAlbum','keepAlbum','export'])$(id).disabled=this.busy;
+     $('export').setAttribute('aria-disabled',String(this.busy));
+   }
+   show(){
+     if(!this.manual)this.focus=this.firstFree();
+     this.cancel();this.draw();
+     this.say(this.focus<0?'八个相坠都有你的回忆了。':'点选相坠可以指定位置，多选时会跳过其他已换照片。')
+   }
+   invalidate(){
+     this.room.galaxy?.cards?.clear();
+     this.roomData=null;
+     this.revoke()
+   }
+   revoke(){
+     if(this.url){const old=this.url;setTimeout(()=>URL.revokeObjectURL(old),45000)}
+     this.url=null;$('directSave').hidden=true;$('directSave').removeAttribute('href')
+   }
+   async storeItems(updates,clear){
+     try{
+       // A later successful update retries unsaved changes from this view.
+       const all=this.unsaved&&!clear;
+       const payload=all?positions.map(i=>[i,this.room.photos[i].custom?this.room.photos[i].src:null]):updates;
+       const stored=await this.store.change(payload,clear);
+       this.unsaved=!stored&&!SnowWeb.offline;
+       if(stored)this.channel?.postMessage('changed');
+       return stored
+     }catch(_){this.unsaved=true;return false}
    }
    async import(files){
      if(!files.length||this.busy)return;
-     this.busy=true;
-     for(const id of ['choose','reset','export'])$(id).disabled=true;
-     $('albumTip').textContent='正在把照片放进相坠…';
-     const list=[];
-     for(let file of files.slice(0,8)){
-       if(!/^image\/(png|jpeg|webp)$/i.test(file.type))continue;
-       const url=URL.createObjectURL(file);
-       try{
-         const im=await picture(url),k=Math.min(1,2048/Math.max(im.width,im.height));
-         const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
-         const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
-         const src=c.toDataURL('image/webp',.941);if(!src.startsWith('data:image/'))continue;
-         const image=await picture(src);
-         list.push({image,src,custom:true,focus:[.5,.44],name:'圣诞留影 '+String(list.length+1).padStart(2,'0'),caption:'愿这一刻，年年都记得。'})
-       }catch(e){}finally{URL.revokeObjectURL(url)}
+     const ids=this.selected||this.targets();this.selected=null;
+     if(!ids.length)return;
+     this.busy=true;++this.generation;this.cancel();this.draw();
+     let count=0,bad=0,ignored=0;const rows=[];
+     try{
+       for(let j=0;j<Math.min(8,files.length);j++){
+         if(count>=ids.length)break;
+         this.say('正在放入照片 '+(j+1)+' / '+Math.min(8,files.length,ids.length)+'…');
+         try{
+           const src=await resized(files[j]);const image=await picture(src);
+           const id=ids[count++];rows.push([id,src]);this.room.photos[id]=photo(id,src,image)
+         }catch(_){bad++}
+       }
+       ignored=files.length-count-bad;
+       if(!count){this.say('没读到图片。请用 JPG、PNG 或 WebP 照片重试。');return}
+       this.invalidate();this.manual=false;this.focus=this.firstFree();
+       this.say('正在写入本机相册…');
+       const saved=await this.storeItems(rows,false);
+       const where=count===1?'第 '+order(rows[0][0])+' 格':' '+count+' 张照片';
+       this.say((saved?'已保存':'已换入')+where+'。'+(ignored?'位置不足，未覆盖其他照片。':'')+
+         (bad?bad+' 张未读到。':'')+(this.focus<0?'点选相片可以继续替换。':''))
+     }finally{
+       $('picker').value='';this.busy=false;this.draw()
      }
-     if(list.length){
-        this.room.photos=this.initial.slice();list.forEach((item,i)=>this.room.photos[positions[i]]=item);this.changed=true;this.show();
-        $('albumTip').textContent='已换上 '+list.length+' 张。刷新还原，另存的网页会包含当前八张照片。'
-     }else $('albumTip').textContent='没有读到照片，请选择 JPG、PNG 或 WebP。';
-     for(const id of ['choose','reset','export'])$(id).disabled=false;
-     $('picker').value='';this.busy=false
    }
-   export(){return SnowWeb.exportPage(this)}
+   confirm(all){
+     if(this.busy)return;
+     this.cancel();this.clearAll=all;this.removing=this.focus;
+     $('clearPrompt').textContent=all?'清除本机换入的全部照片，恢复原相册？':'还原第 '+(this.focus+1)+' 格，删除这里的本机照片？';
+     $('clearConfirm').hidden=false;$('albumActions').hidden=true;
+     $('keepAlbum').focus({preventScroll:true})
+   }
+   cancel(){this.pendingCopy=null;$('clearAlbum').textContent='确认还原';$('clearConfirm').hidden=true;$('albumActions').hidden=false}
+   async inspectCopy(file){
+     if(!file||this.busy)return;
+     this.busy=true;this.cancel();this.draw();this.say('正在检查本机副本…');
+     try{
+       if(!file.size||file.size>62*1024*1024)throw Error('size');
+       // Treat the selected HTML as inert text. Never run its scripts or follow its URLs.
+       const data=await file.text();
+       let list=null;
+       for(const kind of ['roomCopy','catalog']){
+         const re=kind==='roomCopy'?/<script type="application\/json" id="roomCopy">/:/<script id="catalog" type="application\/json">/;
+         const at=re.exec(data);if(!at)continue;
+         const start=at.index+at[0].length,end=data.indexOf('<'+'/script>',start);
+         if(end<=start)continue;
+         const contents=JSON.parse(data.slice(start,end));
+         if(kind==='roomCopy')list=contents.saved;
+         else if(Array.isArray(contents.photos))list=contents.photos.slice(0,8).map(p=>p?.custom?p.src:null);
+         if(list)break
+       }
+       const rows=positions.filter(i=>valid(list?.[i])).map(i=>[i,list[i]]);
+       if(!rows.length)throw Error('album');
+       if(!$('album').open)return;
+       this.pendingCopy=rows;
+       const overlap=rows.filter(([id])=>this.room.photos[id].custom).length;
+       $('clearPrompt').textContent='找到了 '+rows.length+' 张个人照片。按原位置恢复'+(overlap?'，会覆盖 '+overlap+' 个已换的位置。':'，保留其他位置。');
+       $('clearAlbum').textContent='确认恢复';
+       $('clearConfirm').hidden=false;$('albumActions').hidden=true;
+       this.say('已读取副本，尚未改动这棵树。')
+     }catch(_){this.say('没找到可恢复的个人照片，请选择从圣诞书房下载的 HTML 副本。')}
+     finally{this.busy=false;this.draw();$('backupFile').value=''}
+   }
+   async applyCopy(){
+     if(this.busy||!this.pendingCopy)return;
+     const rows=this.pendingCopy,newPhotos=this.room.photos.slice(),updates=[];
+     this.cancel();this.busy=true;++this.generation;this.draw();
+     try{
+       for(const [id,data] of rows){
+         this.say('正在恢复第 '+(updates.length+1)+' / '+rows.length+' 张…');
+         const original=await picture(data);
+         if(!original.width||!original.height||original.width*original.height>5000000)throw Error('unsupported');
+         // Sanitize the decoded pixels before retaining them, including any older-format images.
+         const size=Math.min(1,1520/Math.max(original.width,original.height)),c=document.createElement('canvas');
+         c.width=Math.max(1,Math.round(original.width*size));c.height=Math.max(1,Math.round(original.height*size));
+         c.getContext('2d').drawImage(original,0,0,c.width,c.height);
+         const src=await asData(await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('encode')),'image/jpeg',.94)));
+         c.width=c.height=1;
+         newPhotos[id]=photo(id,src,await picture(src));updates.push([id,src])
+       }
+       this.room.photos=newPhotos;this.manual=false;this.focus=this.firstFree();this.invalidate();
+       const saved=await this.storeItems(updates,false);
+       this.say('已找回 '+updates.length+' 张照片。'+(saved?'已存入此浏览器。':''))
+     }catch(_){this.say('无法完整读取副本中的照片，已保留原相册。')}
+     finally{this.busy=false;this.draw()}
+   }
+   async clear(){
+     if(this.busy)return;
+     const all=this.clearAll,j=this.removing;
+     if(!all&&j<0)return;
+     this.busy=true;++this.generation;this.draw();
+     try{
+       const id=positions[j],before=this.room.photos.slice();
+       if(all)this.room.photos=this.initial.slice();else this.room.photos[id]=this.initial[id];
+       const stored=await this.storeItems(all?[]:[[id,null]],all);
+       if(!stored&&!SnowWeb.offline&&this.store.mode!=='session'){
+         this.room.photos=before;this.say('本机删除未成功，已保留原状。请重试。');return
+       }
+       this.invalidate();this.manual=false;this.focus=this.firstFree();
+       this.say(all?'已恢复原版八张相片。':'已还原第 '+(j+1)+' 格。')
+     }finally{this.busy=false;this.cancel();this.draw()}
+   }
+   download(e){
+     if(this.busy)return;
+     try{
+       if(!this.url)this.url=SnowWeb.copyURL(this.room.photos);
+       const link=$('directSave');link.href=this.url;link.hidden=false;
+       // Synchronous within the original tap. Some WebViews only allow a real link.
+       link.click();
+       this.say('离线网页含你的照片，请妥善保管。没弹出下载时可长按下方链接。')
+     }catch(_){this.say('副本未能生成。请关掉其他标签页留出内存后重试。')}
+   }
  }
  Object.assign(K,{Album,picture,albumOrder:positions})
 })(globalThis.Book);
@@ -3187,7 +3745,7 @@ K.AudioRoom=AudioRoom
 'use strict';
 const K=Book,{clamp,mix,step,smoother,TAU}=K,{min,max,abs,exp,sin,cos,hypot,PI}=Math;
 const $=id=>document.getElementById(id),canvas=$('scene');let g;
-const raw={"atlas":{"honey":{"x":12,"y":12,"n":56},"honeySoft":{"x":92,"y":12,"n":92},"fire":{"x":208,"y":12,"n":56},"fireSoft":{"x":288,"y":12,"n":92},"ivory":{"x":404,"y":12,"n":56},"ivorySoft":{"x":484,"y":12,"n":92},"frost":{"x":600,"y":12,"n":56},"frostSoft":{"x":680,"y":12,"n":92},"blue":{"x":796,"y":12,"n":56},"blueSoft":{"x":876,"y":12,"n":92},"red":{"x":992,"y":12,"n":56},"redSoft":{"x":1072,"y":12,"n":92},"mint":{"x":1188,"y":12,"n":56},"mintSoft":{"x":1268,"y":12,"n":92},"aqua":{"x":1384,"y":12,"n":56},"aquaSoft":{"x":1464,"y":12,"n":92},"leaf":{"x":1580,"y":12,"n":56},"leafSoft":{"x":1660,"y":12,"n":92},"dark":{"x":1776,"y":12,"n":56},"darkSoft":{"x":1856,"y":12,"n":92},"pink":{"x":1972,"y":12,"n":56},"pinkSoft":{"x":12,"y":128,"n":92},"flashgold":{"x":128,"y":128,"n":180},"flashice":{"x":332,"y":128,"n":180},"flashrose":{"x":536,"y":128,"n":180},"glow":{"x":740,"y":128,"n":160},"snow":{"x":924,"y":128,"n":80},"bokeh":{"x":1028,"y":128,"n":100},"snowflake":{"x":1152,"y":128,"n":144},"ruby":{"x":1320,"y":128,"n":152},"solar":{"x":1496,"y":128,"n":152},"pearl":{"x":1672,"y":128,"n":152},"berry":{"x":1848,"y":128,"n":152},"star":{"x":12,"y":332,"n":300},"bow":{"x":336,"y":332,"n":260},"solstice":{"x":12,"y":663,"n":427},"velvet":{"x":463,"y":663,"n":357},"knot":{"x":844,"y":663,"n":276},"locket":{"x":1144,"y":663,"n":440},"noel":{"x":1608,"y":663,"n":198},"briolette":{"x":1830,"y":663,"n":198},"carved":{"x":1608,"y":885,"n":198},"moon":{"x":1830,"y":885,"n":198},"chimeBell":{"x":649,"y":347,"n":217},"champagne":{"x":893,"y":347,"n":217},"starlet":{"x":1135,"y":347,"n":217},"lace":{"x":1376,"y":347,"n":217},"spruce0":{"x":12,"y":1134,"n":225},"spruce1":{"x":730,"y":1134,"n":225},"spruce2":{"x":1006,"y":1134,"n":225},"spruce3":{"x":1724,"y":1134,"n":225},"spruce4":{"x":12,"y":1411,"n":225},"spruce5":{"x":730,"y":1411,"n":225},"spruce6":{"x":1006,"y":1411,"n":225},"spruce7":{"x":1724,"y":1411,"n":225},"firCore":{"x":12,"y":1701,"n":96},"firCoreSoft":{"x":12,"y":1815,"n":129},"emerald":{"x":260,"y":1701,"n":96},"emeraldSoft":{"x":260,"y":1815,"n":129},"sage":{"x":508,"y":1701,"n":96},"sageSoft":{"x":508,"y":1815,"n":129},"dewdrop":{"x":756,"y":1701,"n":96},"dewdropSoft":{"x":756,"y":1815,"n":129},"jade":{"x":1004,"y":1701,"n":96},"jadeSoft":{"x":1004,"y":1815,"n":129},"amber":{"x":1252,"y":1701,"n":96},"amberSoft":{"x":1252,"y":1815,"n":129},"blaze":{"x":1500,"y":1701,"n":96},"blazeSoft":{"x":1500,"y":1815,"n":129},"pineInk":{"x":1748,"y":1701,"n":96},"pineInkSoft":{"x":1748,"y":1815,"n":129}},"hearth":{"duration":28.003265306122447,"sparks":[[0.116,0.271],[0.325,0.161],[0.534,0.66],[0.836,0.982],[1.289,0.343],[1.683,0.433],[1.974,0.3],[2.206,0.347],[2.415,0.368],[2.74,0.306],[2.937,0.269],[3.17,0.256],[3.39,0.149],[4.156,0.434],[4.377,0.168],[4.725,0.671],[5.132,0.281],[5.341,0.276],[5.677,0.739],[5.968,1],[6.177,0.261],[6.49,0.641],[6.989,1],[7.268,0.311],[7.674,0.419],[8.022,0.615],[8.255,0.3],[8.673,0.678],[9.091,0.396],[9.474,0.307],[10.008,0.57],[10.437,0.362],[10.728,0.191],[10.971,1],[11.285,0.198],[11.668,1],[12.179,0.863],[12.539,1],[12.829,0.651],[13.154,1],[13.456,0.27],[13.677,0.698],[13.886,0.166],[14.327,0.403],[14.571,0.649],[14.988,0.591],[15.499,0.762],[15.708,0.272],[15.964,0.376],[16.254,0.74],[16.509,0.188],[17.055,0.195],[17.287,0.174],[17.612,0.952],[17.984,1],[18.251,0.865],[18.588,0.48],[19.04,0.297],[19.435,0.164],[19.9,1],[20.41,0.714],[20.608,0.956],[20.805,0.393],[20.991,0.513],[21.444,0.681],[21.676,0.689],[22.024,0.537],[22.314,0.332],[22.639,1],[22.906,0.622],[23.278,0.619],[23.545,0.159],[23.847,0.729],[24.102,0.199],[24.439,0.277],[24.636,0.868],[24.938,0.289],[25.345,0.314],[25.867,0.35],[26.54,0.256],[26.9,0.64],[27.713,0.692]]},"dims":{},"photos":[{"name":"平安夜","caption":"今晚的第一盏灯，留给你。","focus":[0.5,0.37],"full":"/room/photo-1-e10aeb620d4f.webp"},{"name":"江畔初雪","caption":"第一片雪，偏偏落在鼻尖。","focus":[0.523,0.5],"full":"/room/photo-2-98068ae02fc3.webp"},{"name":"月光落在雪上","caption":"月亮借本龙一点光，刚好够照亮回家的路。","focus":[0.5,0.39],"full":"/room/photo-3-30a821b3fd63.webp"},{"name":"冰面上的舞步","caption":"本龙只转一圈。好吧，再一圈。","focus":[0.5,0.29],"full":"/room/photo-4-0eb75a091ff2.webp"},{"name":"圣诞舞会","caption":"铃声响了，今晚谁也不许加班。","focus":[0.5,0.38],"full":"/room/photo-5-3e9cc27c7bb6.webp"},{"name":"海边的热可可","caption":"风有点大，趁热喝。","focus":[0.495,0.32],"full":"/room/photo-6-2626e7035dc3.webp"},{"name":"掌心的雪花","caption":"把手伸出来，接住这一点好运。","focus":[0.5,0.34],"full":"/room/photo-7-5a1f7a979f6c.webp"},{"name":"新年的愿望","caption":"愿明年的你，笑起来也这么好看。","focus":[0.5,0.405],"full":"/room/photo-8-000c95964f2c.webp"}],"crackle":{"url":"/room/crackle-54f106cba52f.m4a","size":568283,"hash":[84,241,6,203,165,47,75,227,127,175,43,132,246,72,189,9,139,183,147,64,119,158,46,162,177,105,135,137,216,60,228,182]},"music":{"url":"/room/music-03fee258f79f.m4a","size":499093,"hash":[3,254,226,88,247,159,222,196,208,68,240,67,127,38,137,169,201,156,243,127,182,188,251,46,197,175,88,70,154,176,255,23]},"lighting":{"url":"/room/lighting-7b16c01b6792.m4a","size":27485,"hash":[123,22,192,27,103,146,56,54,40,214,49,216,110,132,152,18,11,4,218,64,96,129,47,46,200,241,163,19,21,155,136,192]}};
+const raw={"atlas":{"honey":{"x":12,"y":12,"n":56},"honeySoft":{"x":92,"y":12,"n":92},"fire":{"x":208,"y":12,"n":56},"fireSoft":{"x":288,"y":12,"n":92},"ivory":{"x":404,"y":12,"n":56},"ivorySoft":{"x":484,"y":12,"n":92},"frost":{"x":600,"y":12,"n":56},"frostSoft":{"x":680,"y":12,"n":92},"blue":{"x":796,"y":12,"n":56},"blueSoft":{"x":876,"y":12,"n":92},"red":{"x":992,"y":12,"n":56},"redSoft":{"x":1072,"y":12,"n":92},"mint":{"x":1188,"y":12,"n":56},"mintSoft":{"x":1268,"y":12,"n":92},"aqua":{"x":1384,"y":12,"n":56},"aquaSoft":{"x":1464,"y":12,"n":92},"leaf":{"x":1580,"y":12,"n":56},"leafSoft":{"x":1660,"y":12,"n":92},"dark":{"x":1776,"y":12,"n":56},"darkSoft":{"x":1856,"y":12,"n":92},"pink":{"x":1972,"y":12,"n":56},"pinkSoft":{"x":12,"y":128,"n":92},"flashgold":{"x":128,"y":128,"n":180},"flashice":{"x":332,"y":128,"n":180},"flashrose":{"x":536,"y":128,"n":180},"glow":{"x":740,"y":128,"n":160},"snow":{"x":924,"y":128,"n":80},"bokeh":{"x":1028,"y":128,"n":100},"snowflake":{"x":1152,"y":128,"n":144},"ruby":{"x":1320,"y":128,"n":152},"solar":{"x":1496,"y":128,"n":152},"pearl":{"x":1672,"y":128,"n":152},"berry":{"x":1848,"y":128,"n":152},"star":{"x":12,"y":332,"n":300},"bow":{"x":336,"y":332,"n":260},"solstice":{"x":12,"y":663,"n":427},"velvet":{"x":463,"y":663,"n":357},"knot":{"x":844,"y":663,"n":276},"locket":{"x":1144,"y":663,"n":440},"noel":{"x":1608,"y":663,"n":198},"briolette":{"x":1830,"y":663,"n":198},"carved":{"x":1608,"y":885,"n":198},"moon":{"x":1830,"y":885,"n":198},"chimeBell":{"x":649,"y":347,"n":217},"champagne":{"x":893,"y":347,"n":217},"starlet":{"x":1135,"y":347,"n":217},"lace":{"x":1376,"y":347,"n":217},"spruce0":{"x":12,"y":1134,"n":225},"spruce1":{"x":730,"y":1134,"n":225},"spruce2":{"x":1006,"y":1134,"n":225},"spruce3":{"x":1724,"y":1134,"n":225},"spruce4":{"x":12,"y":1411,"n":225},"spruce5":{"x":730,"y":1411,"n":225},"spruce6":{"x":1006,"y":1411,"n":225},"spruce7":{"x":1724,"y":1411,"n":225},"firCore":{"x":12,"y":1701,"n":96},"firCoreSoft":{"x":12,"y":1815,"n":129},"emerald":{"x":260,"y":1701,"n":96},"emeraldSoft":{"x":260,"y":1815,"n":129},"sage":{"x":508,"y":1701,"n":96},"sageSoft":{"x":508,"y":1815,"n":129},"dewdrop":{"x":756,"y":1701,"n":96},"dewdropSoft":{"x":756,"y":1815,"n":129},"jade":{"x":1004,"y":1701,"n":96},"jadeSoft":{"x":1004,"y":1815,"n":129},"amber":{"x":1252,"y":1701,"n":96},"amberSoft":{"x":1252,"y":1815,"n":129},"blaze":{"x":1500,"y":1701,"n":96},"blazeSoft":{"x":1500,"y":1815,"n":129},"pineInk":{"x":1748,"y":1701,"n":96},"pineInkSoft":{"x":1748,"y":1815,"n":129}},"hearth":{"duration":28.003265306122447,"sparks":[[0.116,0.271],[0.325,0.161],[0.534,0.66],[0.836,0.982],[1.289,0.343],[1.683,0.433],[1.974,0.3],[2.206,0.347],[2.415,0.368],[2.74,0.306],[2.937,0.269],[3.17,0.256],[3.39,0.149],[4.156,0.434],[4.377,0.168],[4.725,0.671],[5.132,0.281],[5.341,0.276],[5.677,0.739],[5.968,1],[6.177,0.261],[6.49,0.641],[6.989,1],[7.268,0.311],[7.674,0.419],[8.022,0.615],[8.255,0.3],[8.673,0.678],[9.091,0.396],[9.474,0.307],[10.008,0.57],[10.437,0.362],[10.728,0.191],[10.971,1],[11.285,0.198],[11.668,1],[12.179,0.863],[12.539,1],[12.829,0.651],[13.154,1],[13.456,0.27],[13.677,0.698],[13.886,0.166],[14.327,0.403],[14.571,0.649],[14.988,0.591],[15.499,0.762],[15.708,0.272],[15.964,0.376],[16.254,0.74],[16.509,0.188],[17.055,0.195],[17.287,0.174],[17.612,0.952],[17.984,1],[18.251,0.865],[18.588,0.48],[19.04,0.297],[19.435,0.164],[19.9,1],[20.41,0.714],[20.608,0.956],[20.805,0.393],[20.991,0.513],[21.444,0.681],[21.676,0.689],[22.024,0.537],[22.314,0.332],[22.639,1],[22.906,0.622],[23.278,0.619],[23.545,0.159],[23.847,0.729],[24.102,0.199],[24.439,0.277],[24.636,0.868],[24.938,0.289],[25.345,0.314],[25.867,0.35],[26.54,0.256],[26.9,0.64],[27.713,0.692]]},"dims":{},"photos":[{"name":"平安夜","caption":"今晚的第一盏灯，留给你。","focus":[0.5,0.37],"full":"/room/photo-1-e10aeb620d4f.webp"},{"name":"江畔初雪","caption":"第一片雪，偏偏落在鼻尖。","focus":[0.523,0.5],"full":"/room/photo-2-98068ae02fc3.webp"},{"name":"月光落在雪上","caption":"月亮借本龙一点光，刚好够照亮回家的路。","focus":[0.5,0.39],"full":"/room/photo-3-30a821b3fd63.webp"},{"name":"冰面上的舞步","caption":"本龙只转一圈。好吧，再一圈。","focus":[0.5,0.29],"full":"/room/photo-4-0eb75a091ff2.webp"},{"name":"圣诞舞会","caption":"铃声响了，今晚谁也不许加班。","focus":[0.5,0.38],"full":"/room/photo-5-3e9cc27c7bb6.webp"},{"name":"海边的热可可","caption":"风有点大，趁热喝。","focus":[0.495,0.32],"full":"/room/photo-6-2626e7035dc3.webp"},{"name":"掌心的雪花","caption":"把手伸出来，接住这一点好运。","focus":[0.5,0.34],"full":"/room/photo-7-5a1f7a979f6c.webp"},{"name":"新年的愿望","caption":"愿明年的你，笑起来也这么好看。","focus":[0.5,0.405],"full":"/room/photo-8-000c95964f2c.webp"}]};
 const fresh=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shell=document.body,handNote=$('notice').textContent;
@@ -3225,7 +3783,7 @@ class Progress{
  }
 }
 const framing=new Progress(1),heat=new Progress(0),pan=new Progress(676),open=new Progress(0),zoom=new Progress(0);
-const sounds=new K.AudioRoom(raw,note);
+let sounds;
 const tracker=new K.HandSession({
  status(s){$('enable').disabled=true;$('enable').textContent='正在启动…';$('notice').className='';$('notice').textContent=s},
  open(){$('guide').close();handPose='none';refresh()},
@@ -3300,6 +3858,7 @@ function screen(){
 }
 function volumeUI(){
  pressed('fire',sounds.fire);pressed('music',sounds.music);
+ span('music',sounds.music?'关音乐':'音乐');
  span('fire',sounds.fire?'熄灭壁炉':'点燃壁炉');
  pressed('fireAudio',sounds.crackle&&sounds.ff>0);pressed('melodyAudio',sounds.music&&sounds.mm>0);
  $('fireVol').value=Math.round(sounds.ff*100);$('musicVol').value=Math.round(sounds.mm*100);
@@ -3347,7 +3906,7 @@ function goTo(z){
 function fire(to=!sounds.fire,changeView=true){
  if(changeView)leaveSeat();
  if(intro)endTour();
- if(to&&sounds.muted&&!sounds.music)note('壁炉已点燃，声音设置中可以取消静音');
+ if(to&&sounds.muted)note('壁炉已点燃，声音设置中可以取消静音');
  sounds.setFire(to);heat.set(to?1:0,to?1.48:1.08);
  if(changeView&&v.narrow&&!showWhole&&!open.to&&!reader())goTo(to?1:0);
  volumeUI();hideHover()
@@ -3830,6 +4389,7 @@ function draw(now){
 }
 async function boot(){
  await SnowWeb.scene(raw);
+ sounds=new K.AudioRoom(raw,note);
  const data={...raw,photos:raw.photos.map(p=>({...p}))};
  $('icon').src=raw.icon;document.querySelector('link[rel=icon]').href=raw.icon;
  await Promise.all(['img','letter','sofa','sofaWall','cold','sticker'].map(async k=>data[k]=await SnowWeb.image(raw,k,K.picture))
@@ -3843,6 +4403,7 @@ async function boot(){
  if(lights.kind!=='webgl2')plane.hidden=true;
  else lights.setGlass(engine.weather.mask(create));
  album=new K.Album(engine,fresh,pick,raw);
+ await album.restore();
  resize();
  await layers.play.stream?.prime(v,angle);
  SnowWeb.controls();controls();resize();refresh();ready=true;draw(performance.now());shell.classList.add('ready');SnowWeb.ready();
