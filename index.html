@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#180e0c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W44Lc2Dfb6kZGInbj83IjB+6dKVZ60YtzgMC6eeFUKE=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5PD5MGSddI43nHTbIBn1cyfQVVyujWcXmBww+8zTREw=' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>扣总的圣诞书房 · 会旋转的圣诞树</title>
 <meta name="description" content="转动星光，摘下相片，点燃壁炉。雪落窗前，沙发上的扣总也在等你摸摸头。">
@@ -338,12 +338,15 @@ body.fallbackDialog dialog[open]{position:fixed;z-index:50;inset:0;overflow-y:au
 #album .limited,#guide .warn{color:#ffbc9b}
 #cameraCheck,#cameraView{border:1px solid #ffda9859;overflow:hidden;border-radius:16px;background:#1a0e0c;position:relative;isolation:isolate}
 #cameraCheck{height:min(29vh,190px);max-width:250px;margin:18px auto 12px}
-#cameraCheck video,#cameraView video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+#cameraCheck video,#cameraView video{width:100%;height:100%;object-fit:contain;display:block;transform:scaleX(-1)}
 #guide.starting ul,#guide.starting h2+p,#guide.starting #enable{display:none}
 #guide.starting #notice{min-height:24px;margin-bottom:12px}
 #camProgress{width:72%;height:5px;border-radius:4px;accent-color:#ebc88e;background:#301514;display:block;margin:5px auto 16px;overflow:hidden;border:0}
 #camProgress::-webkit-progress-bar{background:#55372a}#camProgress::-webkit-progress-value{background:#efc485}
 #cameraView{width:103px;height:78px;position:absolute;top:calc(100% + 8px);left:0;box-shadow:0 2px 8px #1a0c0b38;pointer-events:none}
+#cameraCheck.portrait{max-width:min(21.75vh,143px)}
+#cameraView.portrait{width:72px;height:96px}
+@media(max-height:540px){#cameraView.portrait{width:54px;height:72px}}
 #cameraBadge{align-items:flex-start;pointer-events:none}#camOff{pointer-events:auto}
 #cameraBadge:not([hidden])~footer{z-index:4}
 #soundRack{position:fixed;pointer-events:none;height:1px;width:1px;overflow:hidden;bottom:0;left:0;z-index:-1}
@@ -3072,9 +3075,23 @@ Object.assign(K,{PlayLayers,TreeChannel,VertexChannel});
        if(r.worker)r.worker.terminate()
      }
      $('cameraCheck').hidden=$('cameraView').hidden=true;
-     $('camProgress').hidden=true;$('cameraRetry').hidden=true;
+     $('camProgress').hidden=true;$('cameraRetry').hidden=true;$('cameraRetry').onclick=null;
      $('guide').classList.remove('starting');
      this.tracker.reset();this.on=false;this.cb.stop()
+   }
+   // A system permission sheet can briefly hide the page before a stream exists.
+   // A real stream is never kept when the page is hidden, even on a late grant.
+   visibility(leaving=false){
+     const r=this.rec;if(!r)return;
+     if(leaving||document.hidden&&r.stream){
+       this.stop();
+       if($('guide').open)this.cb.error('已暂停相机。回到书房后，点「开启摄像头」重新开始。');
+       return
+     }
+     if(!r.stream){
+       if(document.hidden)r.left=true;
+       else if(r.left)r.explain()
+     }
    }
    start(){
      if(this.rec)return;
@@ -3089,17 +3106,35 @@ Object.assign(K,{PlayLayers,TreeChannel,VertexChannel});
      video.muted=true;video.defaultMuted=true;video.playsInline=true;video.autoplay=true;
      video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
      video.setAttribute('aria-label','本机镜像预览');
-     $('cameraCheck').append(video);$('cameraCheck').hidden=false;
+     const orient=()=>{
+       if(!active())return;
+       const vertical=video.videoHeight>video.videoWidth;
+       for(const id of ['cameraCheck','cameraView'])$(id).classList.toggle('portrait',vertical)
+     };
+     video.addEventListener('resize',orient);orient();
+     $('cameraCheck').append(video);$('cameraCheck').hidden=true;
+     $('camProgress').removeAttribute('value');$('camProgress').hidden=false;
      $('guide').classList.add('starting');$('guide').scrollTop=0;
      this.cb.status('请在浏览器弹窗里允许使用摄像头。');
+     const retry=$('cameraRetry');
+     r.explain=()=>{
+       if(!active()||r.stream||document.hidden)return;
+       this.cb.status('尚未收到相机权限。看到弹窗请点「允许」。若没有弹窗，可重新请求，或检查 Chrome 和系统的相机权限。');
+       $('camProgress').hidden=true;retry.textContent='重新请求';retry.hidden=false;
+       retry.onclick=()=>{if(active()&&!r.stream){this.stop();this.start()}}
+     };
+     r.hint=setTimeout(r.explain,7500);
      const grant=async()=>{
        try{
          // The only request for hardware access. The microphone never participates.
          const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:20,max:30}},audio:false});
          if(!active()){stream.getTracks().forEach(k=>k.stop());return}
-         r.stream=stream;clearTimeout(r.timer);
+         r.stream=stream;clearTimeout(r.timer);clearTimeout(r.hint);
+         if(document.hidden){this.visibility();return}
+         retry.hidden=true;retry.textContent='显示预览';retry.onclick=null;
          stream.getVideoTracks().forEach(k=>k.addEventListener('ended',()=>fail('stopped'),{once:true}));
          if(!stream.getVideoTracks().some(k=>k.readyState==='live'))return fail('noVideo');
+         $('cameraCheck').hidden=false;$('camProgress').hidden=true;
          video.srcObject=stream;
          this.cb.status('相机已授权，正在打开前置画面…');
          r.timer=setTimeout(()=>fail('noVideo'),18000);
@@ -3113,7 +3148,7 @@ Object.assign(K,{PlayLayers,TreeChannel,VertexChannel});
            }
            if(r.loaded)return;r.loaded=true;
            $('cameraRetry').hidden=true;clearTimeout(r.timer);
-           this.load(r,active,fail)
+           orient();this.load(r,active,fail)
          };
          $('cameraRetry').onclick=attempt;
          attempt()
@@ -3860,12 +3895,12 @@ function volumeUI(){
  pressed('fire',sounds.fire);pressed('music',sounds.music);
  span('music',sounds.music?'关音乐':'音乐');
  span('fire',sounds.fire?'熄灭壁炉':'点燃壁炉');
- pressed('fireAudio',sounds.crackle&&sounds.ff>0);pressed('melodyAudio',sounds.music&&sounds.mm>0);
+ pressed('fireAudio',sounds.fire&&sounds.crackle&&sounds.ff>0);pressed('melodyAudio',sounds.music&&sounds.mm>0);
  $('fireVol').value=Math.round(sounds.ff*100);$('musicVol').value=Math.round(sounds.mm*100);
  icon('mute',sounds.muted?'volume':'mute');span('mute',sounds.muted?'恢复声音':'全部静音');
  icon('mixAudio',sounds.muted?'mute':'sliders');
- $('soundHint').textContent=sounds.muted?'已关闭书房内的所有声音。':!sounds.fire?'点燃壁炉，就能听见柴火声。':
-   sounds.crackle&&sounds.ff>0?'炉火正在燃烧。可以只听柴火。':'火还亮着，柴火声已关闭。'
+ $('soundHint').textContent=sounds.muted?'已关闭书房内的所有声音。':!sounds.fire?'点「柴火声」或「点燃壁炉」开始听。':
+   sounds.crackle&&sounds.ff>0?'点「柴火声」可以单独关掉它。':'火还亮着，柴火声已关闭。'
 }
 function refresh(){
  const reading=!intro&&reader();
@@ -4246,7 +4281,7 @@ function controls(){
  };
  $('closeMix').onclick=closePopup;$('mute').onclick=()=>{sounds.silence(!sounds.muted);volumeUI()};
  $('fireAudio').onclick=()=>{
-    if(sounds.ff===0){sounds.ff=.67;sounds.setCrackle(true)}else sounds.setCrackle(!sounds.crackle);
+    if((!sounds.fire&&!intro)||sounds.ff===0){if(sounds.ff===0)sounds.ff=.76;sounds.setCrackle(true)}else sounds.setCrackle(!sounds.crackle);
     if(sounds.crackle&&sounds.muted)sounds.silence(false);
     if(sounds.crackle&&!sounds.fire&&!intro)fire(true);
     volumeUI()
@@ -4300,7 +4335,7 @@ function controls(){
     else {angle+=n*.29;spin=n*.96;hover=-1;holdTill=-1}
  }
  window.addEventListener('pagehide',e=>{
-    if(tracker.rec)tracker.stop();
+    tracker.visibility(true);
     sounds.visibility(true);engine.hearth.stopWorker();
     if(!e.persisted){layers.play.disposed=true;layers.play.stream?.stop();layers.play.project?.stop()}
  });
@@ -4310,7 +4345,7 @@ function controls(){
     if(meter)meter.prev=0
  }
  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden&&tracker.rec)tracker.stop();
+    tracker.visibility();
     sounds.visibility(document.hidden);
     if(document.hidden){last=0;engine.hearth.stopWorker()}
     else resumeView()
