@@ -1,7 +1,7 @@
 /* Only the verified, public single-file room can enter this cache.
    Album data and remote gift requests never use it. */
 'use strict';
-const revision='bf4ebd9898a55e357681b781a4a68b81899819071f812be01f1696213c95ddb2',room='/lite/',box='meow-christmas-static-lite-v1';
+const revision='10e163f96a5c2dc4ec65d9d262f4c7c6150a2ebed582fcc793dae9b4e622865a',room='/lite/',box='meow-christmas-static-lite-v1';
 const pages=new Set(['/','/index.html',room,'/lite/index.html']);
 const sourceURL=path=>new URL(path,self.location.origin).href;
 const supported=u=>u.origin===self.location.origin&&pages.has(u.pathname)&&
@@ -14,7 +14,7 @@ async function remember(mode){
  const previous=await store.match(sourceURL(room));
  if(previous?.headers.get('X-Tree-Version')===revision)return;
  // Only these public destinations may be fetched. No search text or hash is copied from a client.
- const path=mode==='card'?room+'?card=1':mode==='room'?room+'?room=cn4':room;
+ const path=mode==='card'?room+'?card=1':mode==='room'?room+'?room=cn5':room;
  let response=await fetch(sourceURL(path),{cache:'force-cache',mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(30000)});
  if(!response.ok||response.status!==200||!(response.headers.get('content-type')||'').startsWith('text/html'))return;
  const bytes=await response.arrayBuffer();
