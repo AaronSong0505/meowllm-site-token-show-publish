@@ -1,7 +1,7 @@
 /* Only a verified public single-file room can enter this cache.
    Album data and remote gift requests never use it. */
 'use strict';
-const revision='0360be5804e01aa4b8d4a68e95fb1db3c1e7026dc557814379efd14677fea93b',room='/lite/',box='meow-christmas-static-lite-v1';
+const revision='26d2253a18a7fdfad6079e09eadb3d9b209088cdb35070e8d3f806a325a61206',room='/lite/',box='meow-christmas-static-lite-v1';
 const pages=new Set(['/','/index.html',room,'/lite/index.html']);
 const sourceURL=path=>new URL(path,self.location.origin).href;
 const supported=u=>u.origin===self.location.origin&&pages.has(u.pathname)&&
@@ -10,7 +10,7 @@ self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 // Root and lite now each contain the complete gallery. Cache only one verified
 // edition locally. Never fetch the other edition just to create an offline copy.
-const revisionHD='e792f3861c8bd6530aa6d92b6fd2fa34ffa988129d8155b8bd5699dce1113585';
+const revisionHD='e0aaac5be40e95dc984484598966d5b7abc17f97abf5560201995b6a737a5248';
 const version=url=>url.pathname.startsWith(room)?revision:revisionHD;
 const fresh=r=>[revision,revisionHD].includes(r?.headers.get('X-Tree-Version'));
 let writing;
@@ -27,7 +27,7 @@ async function remember(u){
  if(fresh(await store.match(sourceURL(room))))return;
  // Probe the browser's own HTTP cache after the page finishes streaming.
  // A miss must not download another multi-megabyte HTML file.
- const path=u.pathname+(['?room=cn6','?room=cn5','?card=1'].includes(u.search)?u.search:'');
+ const path=u.pathname+(['?room=cn7','?room=cn6','?room=cn5','?card=1'].includes(u.search)?u.search:'');
  const response=await fetch(sourceURL(path),{cache:'only-if-cached',mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(5000)});
  await keep(store,response,version(u))
 }
